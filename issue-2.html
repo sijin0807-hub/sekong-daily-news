@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2347">
+<meta name="description" content="제2호 · 세콩이를 위한 어린이 일간 신문. 인쇄용 PDF도 바로 내려받을 수 있어요.">
+<title>제2호 · 세콩이 어린이 일간 신문</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2347'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23FBFAF6'/%3E%3Ccircle cx='32' cy='32' r='8.5' fill='%230F2347'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Hahmlet:wght@400;600;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#1A1A1A;
+    --accent:#163266; --sky:#7FA6D6;
+    --paper:#FBFAF6; --card:#FFFFFF; --line:#D9DEE7;
+    --tint:#EDF1F7; --cream:#F8F3E9;
+    --head:"Black Han Sans","Pretendard",sans-serif;
+    --body:"Pretendard","Hahmlet",-apple-system,sans-serif;
+    --serif:"Hahmlet","Pretendard",serif;
+    --round:"Jua","Pretendard",sans-serif;
+    --hand:"Gaegu","Pretendard",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#C9D8F2; --ink:#EFEFEA; --gray:#C9CDD6; --mid:#AEB6C2;
+      --accent:#9DBEEC; --sky:#8FB4E0;
+      --paper:#14161A; --card:#1B1E24; --line:#2C3340; --tint:#1E2530; --cream:#241F17; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:15px; line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  /* ---------- 제호 ---------- */
+  header.masthead{padding:18px 0 0}
+  .kicker{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);letter-spacing:.02em}
+  h1{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(25px,7.4vw,34px); line-height:1.14; text-align:center;
+    margin:10px 0 8px; letter-spacing:-.005em;
+  }
+  .meta{text-align:center;font-size:12.5px;color:var(--ink);font-family:var(--serif);letter-spacing:.04em}
+  .rule{border:0;border-top:2px solid var(--navy);margin:10px 0 2px}
+  .rule.thin{border-top:.5px solid var(--navy);margin:0 0 12px}
+  /* ---------- 응원 ---------- */
+  .cheer{
+    background:var(--tint); border-radius:14px; padding:12px 14px 12px 8px;
+    display:flex; gap:10px; align-items:center; margin:0 0 20px;
+  }
+  .idol{display:block;width:auto}
+  .idol-cheer{height:86px;width:73px;flex:0 0 auto}
+  .idol-corner{height:104px;width:88px;flex:0 0 auto}
+  .cheer-txt{min-width:0}
+  .cheer-line{font-family:var(--round);color:var(--navy);font-size:16.5px;line-height:1.42;margin:0 0 8px}
+  .mission{display:flex;gap:8px;align-items:flex-start;font-size:13.4px;color:var(--gray);line-height:1.45}
+  .mission input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+  .mission.done span{text-decoration:line-through;opacity:.55}
+  /* ---------- 인쇄용 PDF ---------- */
+  .pdfbar{
+    border:1px solid var(--line); background:var(--card); border-radius:14px;
+    padding:12px 12px 11px; margin:0 0 18px;
+  }
+  .pdfbar-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;margin:0 0 9px}
+  .pdfbar-title{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:13px;letter-spacing:.02em}
+  .pdfbar-sub{font-size:11.2px;color:var(--mid);line-height:1.4}
+  .pdfbar-row{display:grid;grid-template-columns:1fr;gap:7px}
+  .pdfbtn{
+    display:flex;align-items:center;gap:10px;text-decoration:none;
+    border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+    background:var(--tint);color:var(--ink);
+  }
+  .pdfbtn:active{background:rgba(15,35,71,.16)}
+  .pdfbtn .tag{
+    flex:0 0 auto;font-family:var(--serif);font-size:9.4px;font-weight:700;letter-spacing:.1em;
+    color:var(--navy);border:1px solid var(--navy);border-radius:4px;padding:2px 5px;line-height:1.2;
+  }
+  .pdfbtn .txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .pdfbtn .num{font-family:var(--head);color:var(--navy);font-size:14.5px;line-height:1.25}
+  .pdfbtn .lbl{font-size:11.6px;color:var(--gray);line-height:1.3}
+  .pdfbtn .dl{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+  @media (min-width:560px){
+    .pdfbar-row{grid-template-columns:repeat(3,1fr);gap:8px}
+    .pdfbtn{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px}
+    .pdfbtn .dl{margin-left:0}
+  }
+  /* ---------- 기사 ---------- */
+  .arts{display:block}
+  .art{margin:0 0 26px;padding:0}
+  .badge{
+    display:inline-block;background:var(--navy);color:#fff;font-family:var(--serif);
+    font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:3px;
+    margin-bottom:8px;
+  }
+  @media (prefers-color-scheme: dark){ .badge{color:#12161C} }
+  .art h2{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(19px,5.2vw,23px); line-height:1.28; margin:0 0 10px; letter-spacing:-.01em;
+  }
+  figure{margin:0 0 10px}
+  figure img{width:100%;height:auto;display:block;border-radius:8px;background:var(--tint)}
+  figcaption{font-size:11.4px;color:var(--mid);margin-top:6px;line-height:1.4}
+  .lead{margin:0 0 12px;font-family:var(--serif);font-size:14.6px;line-height:1.72;word-break:keep-all}
+  /* 사전 단어 */
+  .w{
+    display:inline; background:none; border:0; padding:0 1px; margin:0;
+    font:inherit; color:var(--accent); font-weight:700; cursor:pointer;
+    border-bottom:1.5px dotted var(--accent); border-radius:2px;
+  }
+  .w:active{background:rgba(22,50,102,.14)}
+  .dicticon{width:10px;height:10px;vertical-align:1px;margin-left:1px;opacity:.85}
+  /* 표·그래프 */
+  .figure{background:#FBFAF6;border:1px solid #D9DEE7;border-radius:10px;padding:10px 12px 8px;margin:0 0 12px;
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111; --accent:#163266; color:var(--ink)}
+  .figtitle{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.6px;margin-bottom:8px}
+  .chart{width:100%;height:auto;display:block;overflow:visible}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gray)}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .note{font-size:10.8px;color:var(--mid);margin-top:6px;line-height:1.45}
+  /* 비교표 (국어) */
+  .wtab{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:12.2px}
+  .wtab th{font-family:var(--serif);font-size:10.6px;font-weight:700;color:var(--navy);text-align:left;
+    padding:5px 8px;background:rgba(15,35,71,.07);border-bottom:1px solid var(--line)}
+  .wtab td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px;vertical-align:middle}
+  .wtab tbody tr:nth-child(odd) td{background:rgba(15,35,71,.025)}
+  .wtab .mark{display:inline-block;width:16px;font-weight:700}
+  .wtab .ok{color:var(--navy);font-weight:700;font-family:var(--serif);font-size:13px}
+  .wtab .ok .mark{color:var(--navy)}
+  .wtab .bad{color:var(--accent);font-size:12.4px}
+  .wtab .bad .mark{color:var(--accent)}
+  .wtab .bad s{text-decoration-thickness:1.5px}
+  .wtab .hint{color:var(--gray)}
+  /* 숫자 카드 (수학) */
+  .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .statcell{background:rgba(15,35,71,.06);border-radius:8px;padding:8px 9px}
+  .statbig{font-family:var(--head);color:var(--navy);font-size:22px;line-height:1.1}
+  .statsm{font-size:10.6px;color:var(--gray);margin-top:3px;line-height:1.35}
+  /* 정보 표 (과학) */
+  .infotab{width:100%;border-collapse:collapse;font-size:12.2px}
+  .infotab th{width:32%;text-align:left;font-family:var(--serif);font-weight:700;color:var(--accent);
+    font-size:11.4px;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .infotab td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px}
+  .infotab tr:last-child th,.infotab tr:last-child td{border-bottom:0}
+  .cal{max-height:none}
+  /* 대화 상자 (영어) */
+  .dlg{display:flex;flex-direction:column;gap:9px}
+  .dlgrow{display:flex;gap:9px;align-items:flex-start}
+  .dlgrow .who{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .dlgrow.b .who{background:var(--accent)}
+  .dlgrow .bub{min-width:0}
+  .dlgrow .en{font-family:var(--serif);font-weight:700;font-size:14.6px;margin:0;color:var(--ink);line-height:1.35}
+  .dlgrow .sub{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.8px;line-height:1.4}
+  .dlgrow .pr{color:var(--accent);font-weight:600}
+  .dlgrow .kr{color:var(--gray)}
+  .dlglegend{float:right;font-family:var(--body);font-weight:400;color:var(--mid);font-size:11px;letter-spacing:0}
+  @media (prefers-color-scheme: dark){ .dlgrow .who{color:#12161C} }
+  /* 미니 사전 박스 */
+  .dict{background:var(--tint);border-left:3px solid var(--navy);border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 0}
+  .dicthead{font-family:var(--serif);font-size:11.6px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .dict ul{list-style:none;margin:0;padding:0}
+  .dict li{font-size:12.8px;color:var(--gray);line-height:1.5;margin:0 0 4px;padding-left:2px}
+  .dict li .w{color:var(--accent)}
+  /* ---------- 사자성어 ---------- */
+  .corner{
+    background:var(--cream); border-radius:14px; padding:16px 16px 18px; margin:6px 0 22px;
+    overflow:hidden;
+  }
+  .corner-body{min-width:0}
+  .corner-idol{float:right; width:88px; height:104px; margin:0 0 4px 10px}
+  .corner-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .saj{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .saj-word{font-family:var(--head);font-size:30px;color:var(--navy);line-height:1.1}
+  .saj-hanja{font-family:var(--serif);font-size:14px;color:var(--gray);letter-spacing:.08em}
+  .hzrow{display:flex;gap:14px;margin:10px 0 12px}
+  .hz{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:40px}
+  .hj{font-family:var(--serif);font-size:21px;color:var(--navy);line-height:1.15}
+  .hun{font-size:9.6px;color:var(--accent);text-align:center;line-height:1.2}
+  .saj-mean{margin:0 0 4px;font-size:13.6px;font-family:var(--serif);line-height:1.6}
+  .saj-ex{margin:0 0 10px;font-family:var(--hand);font-size:13.6px;color:var(--mid);line-height:1.5}
+  .corner hr{border:0;border-top:1px solid rgba(15,35,71,.25);margin:12px 0 12px}
+  .sok-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .sok-word{font-family:var(--head);font-size:19px;color:var(--navy);margin:0 0 4px;line-height:1.25}
+  .sok-mean{margin:0 0 4px;font-size:13.4px;font-family:var(--serif);line-height:1.6}
+  /* ---------- 푸터 ---------- */
+  footer{border-top:1.5px solid var(--navy);padding-top:10px;font-size:11px;color:var(--mid);line-height:1.6}
+  .printnote{font-size:10.6px;color:var(--mid);margin:6px 0 0;line-height:1.5}
+  /* ---------- 단어 패널 ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(8,14,26,.42);opacity:0;pointer-events:none;
+    transition:opacity .22s ease;z-index:40;
+  }
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .wordpanel{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--card);border-radius:18px 18px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(10,20,40,.18);
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    max-height:76vh;overflow:auto;
+  }
+  .wordpanel.on{transform:translateY(0)}
+  .wp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .wp-word{font-family:var(--head);font-size:24px;color:var(--navy);margin:0}
+  .wp-close{border:0;background:var(--tint);color:var(--navy);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+  .wp-mean{margin:2px 0 14px;font-family:var(--serif);font-size:15px;line-height:1.66}
+  .wp-link{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:10px}
+  @media (prefers-color-scheme: dark){ .wp-link{color:#12161C} }
+  .wp-hint{font-size:11.4px;color:var(--mid);margin-top:10px}
+  .wp-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .wp-nav button{border:1px solid var(--line);background:transparent;color:var(--gray);font:inherit;font-size:12.4px;padding:7px 11px;border-radius:9px;cursor:pointer}
+  /* ---------- 넓은 화면 ---------- */
+  html[data-wide] .wrap{max-width:860px}
+  @media (max-width:360px){
+    .idol-corner{height:78px;width:66px}
+    .corner-idol{width:66px;height:78px;margin:0 0 2px 8px}
+    .idol-cheer{height:72px;width:61px}
+    .saj-word{font-size:25px}
+  }
+  @media (min-width:720px){
+    body{font-size:15.5px}
+    .arts{column-count:2;column-gap:26px}
+    .art{break-inside:avoid;margin-bottom:20px}
+    .art h2{font-size:20px}
+  }
+  /* ---------- 인쇄 ---------- */
+  @media print{
+    @page{ size:A4 portrait; margin:10mm }
+    /* 인쇄는 화면 다크모드와 상관없이 남색 + 검정 2톤으로 고정 */
+    :root{ --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111;
+      --accent:#163266; --sky:#7FA6D6; --paper:#FFFFFF; --card:#FFFFFF; --line:#D9DEE7; }
+    body{background:#fff;color:#111;font-size:6.2pt;line-height:1.32;padding:0}
+    .wrap{max-width:none;padding:0}
+    header.masthead{padding:0}
+    h1{font-size:22pt;color:#0F2347;margin:0 0 3pt}
+    .kicker,.meta{font-size:6.6pt}
+    .rule{border-top:1.8pt solid #0F2347;margin:4pt 0 1.5pt}
+    .rule.thin{border-top:.5pt solid #0F2347;margin:0 0 6pt}
+    .cheer{background:#EDF1F7;border-radius:0;padding:4pt 6pt;margin:0 0 5pt}
+    .idol-cheer{height:34pt;width:29pt}
+    .cheer-line{font-size:8.4pt;margin-bottom:2pt}
+    .mission{font-size:6.8pt}
+    .arts{column-count:2;column-gap:5mm}
+    .art{break-inside:avoid-column;margin:0 0 4pt}
+    .badge{background:#0F2347;color:#fff;font-size:5.6pt;padding:.5pt 3pt;margin-bottom:1.5pt}
+    .art h2{font-size:8.6pt;color:#0F2347;margin:0 0 2pt;line-height:1.18}
+    .lead{font-size:6.2pt;line-height:1.32;margin:0 0 2pt}
+    figure{margin:0 0 3pt}
+    figure img{border-radius:0;max-height:17mm;object-fit:cover;object-position:50% 26%;width:100%}
+    figcaption{font-size:4.8pt;margin-top:.5pt;line-height:1.25}
+    .figure{background:#fff;border:.4pt solid #C3CBD8;border-radius:0;padding:3pt 4pt;margin:0 0 3pt}
+    .figtitle{font-size:5.8pt;margin-bottom:2pt}
+    .chart{max-height:19mm}
+    .legend{gap:6px;margin-top:2pt}
+    .lg{font-size:5.4pt}
+    .note{font-size:5pt;margin-top:2pt}
+    .wtab{font-size:5.4pt}
+    .wtab th{font-size:4.6pt;padding:1pt 2pt}
+    .wtab td{padding:1.4pt 2pt;font-size:5.2pt}
+    .wtab .ok{font-size:5.6pt}
+    .wtab .bad{font-size:5.4pt}
+    .wtab .mark{width:6pt}
+    .statrow{display:flex;gap:2pt}
+    .statcell{flex:1;padding:2pt 3pt;border-radius:0}
+    .statbig{font-size:9.6pt}
+    .statsm{font-size:4.6pt;margin-top:.5pt;line-height:1.3}
+    .infotab{font-size:5.4pt}
+    .infotab th{font-size:5pt;padding:.9pt 2pt}
+    .infotab td{padding:.9pt 2pt;font-size:5.2pt}
+    .dlg{gap:1.6pt}
+    .dlgrow{gap:2.4pt}
+    .dlgrow .who{width:7.2pt;height:7.2pt;font-size:4.4pt;margin-top:.2pt}
+    .dlgrow .en{font-size:6.2pt;line-height:1.25}
+    .dlgrow .sub{font-size:5.1pt;margin-top:.4pt;gap:1pt 4pt;line-height:1.25}
+    .dlglegend{font-size:4.8pt}
+    .cal{max-height:27mm}
+    .dict{background:#F2F4F8;border-left:2pt solid #0F2347;border-radius:0;padding:3pt 4pt}
+    .dicthead{font-size:4.8pt;margin-bottom:.5pt}
+    .dict li{font-size:5pt;margin-bottom:.2pt;line-height:1.3}
+    .w{border-bottom:.5pt dotted #163266;color:#163266}
+    .dicticon{display:none}
+    .corner{background:#F8F3E9;border-radius:0;padding:5pt 6pt;margin:0 0 3pt;break-inside:avoid}
+    .corner-title,.sok-title{font-size:5.6pt;margin:0 0 2pt}
+    .idol-corner{height:38pt;width:32pt}
+    .corner-idol{width:32pt;height:38pt;margin:0 0 1pt 5pt}
+    .saj-word{font-size:11.5pt}
+    .saj-hanja{font-size:8pt}
+    .saj{gap:5pt}
+    .hzrow{gap:8pt;margin:3pt 0 4pt}
+    .hz{min-width:26pt}
+    .hz .hj{font-size:7.5pt}.hz .hun{font-size:4.4pt}
+    .saj-mean,.sok-mean{font-size:5.6pt;margin:0 0 1pt;line-height:1.35}
+    .saj-ex{font-size:5.6pt;margin:0 0 2pt;line-height:1.35}
+    .sok-word{font-size:12pt;margin:0 0 1pt}
+    .corner hr{margin:4pt 0}
+    footer{font-size:6pt;border-top:.8pt solid #0F2347;padding-top:3pt}
+    .printnote,.pdfbar{display:none}
+    .wordpanel,.backdrop{display:none !important}
+  }
+  @media (prefers-reduced-motion:reduce){ .wordpanel,.backdrop{transition:none} }
+
+  /* ---------- 호수 전환 바 ---------- */
+  .issuebar{display:grid;gap:7px;margin:11px 0 16px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{
+    text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    color:var(--gray);font-family:var(--serif);font-size:12.8px;font-weight:700;line-height:1.2;
+    padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .tab span{font-size:10.2px;font-weight:400;color:var(--mid);letter-spacing:.02em}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab.on span{color:rgba(255,255,255,.8)}
+  @media (prefers-color-scheme: dark){
+    .tab.on{color:#12161C}
+    .tab.on span{color:rgba(18,22,28,.72)}
+  }
+  .pdflink{
+    display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    border:1px solid var(--navy);border-radius:10px;padding:8px 12px;background:var(--tint);
+    color:var(--ink);font-size:12.4px;
+  }
+  .pdflink:active{background:rgba(15,35,71,.16)}
+  .pdflink .tag{
+    font-family:var(--serif);font-size:9.4px;font-weight:700;letter-spacing:.1em;color:var(--navy);
+    border:1px solid var(--navy);border-radius:4px;padding:2px 5px;line-height:1.2;
+  }
+  .pdflink .what{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.4px}
+  .pdflink .sub{font-size:11.2px;color:var(--mid)}
+  .pdflink .dl{margin-left:auto;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+  @media (min-width:620px){
+    .issuebar{grid-template-columns:1fr auto;align-items:center;gap:10px}
+    .tabs{gap:7px}
+    .pdflink{justify-content:flex-start;min-width:210px}
+  }
+  @media print{ .issuebar{display:none} }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker"><span>어린이를 위한 하루 한 장</span><span>읽어 줘서 고마워!</span></div>
+    <h1>세콩이 어린이 일간 신문</h1>
+    <div class="meta">제2호 · 2026년 12월 14일 월요일 · 초6 에디션</div>
+    <hr class="rule"><hr class="rule thin">
+  </header>
+
+<nav class="issuebar" aria-label="호수 고르기">
+      <div class="tabs"><a class="tab" href="./">제3호<span>12/15</span></a><a class="tab on" href="issue-2.html" aria-current="page">제2호<span>12/14</span></a><a class="tab" href="issue-1.html">제1호<span>12/13</span></a></div>
+      <a class="pdflink" href="pdfs/2026-12-14.pdf" download="세콩이-어린이일간신문-2026-12-14.pdf">
+        <span class="tag">PDF</span>
+        <span class="what">제2호 · 한 장 판</span>
+        <span class="dl">내려받기 ↓</span>
+      </a>
+    </nav>
+
+  <section class="cheer">
+    <svg class="idol idol-cheer" viewBox="0 0 100 118" width="73" height="86" xmlns="http://www.w3.org/2000/svg"><g><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg>
+    <div class="cheer-txt">
+      <p class="cheer-line">세콩아, 오늘 밤엔 고개를 들어 하늘을 봐. 별은 늘 네 머리 위에서 기다리고 있단다.</p>
+      <label class="mission" id="mission">
+        <input type="checkbox" id="missionBox">
+        <span>오늘의 작은 미션 · 밤 11시 창밖을 5분 동안 올려다보고 별똥별 세어 보기</span>
+      </label>
+    </div>
+  </section>
+
+  <main class="arts">
+<section class="art" id="hangul">
+<span class="badge">국어</span>
+<h2>소리가 똑같은 &#x27;안&#x27;과 &#x27;않&#x27;, 3초 만에 구별하기</h2>
+<p class="lead">&#x27;안&#x27;과 &#x27;않&#x27;은 둘 다 [안]으로 읽혀서 받아쓰기에서 가장 자주 틀리는 짝이에요. 비밀은 줄이기 전의 말로 되돌려 보는 거예요. &#x27;안&#x27;은 &#x27;아니&#x27;가 줄어든 <button class="w" data-w="준말" aria-label="준말 뜻 보기">준말<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>이라 &#x27;아니&#x27;를 넣어 말이 되면 &#x27;안&#x27;, &#x27;않&#x27;은 &#x27;아니하-&#x27;가 줄어든 말이라 &#x27;아니하&#x27;를 넣어 보면 자리가 드러나요. &#x27;밥을 안 먹었어&#x27;는 &#x27;아니 먹었어&#x27;, &#x27;먹지 않았어&#x27;는 &#x27;먹지 아니하였어&#x27;가 되니 금방 구별되지요. &#x27;지금 노력하지 않으면 안 돼!&#x27;처럼 한 문장에 둘이 같이 나오기도 해요.</p>
+<div class="figure"><div class="figtitle">&#x27;아니&#x27;를 넣어 보면 바로 알 수 있어요</div><table class="wtab"><thead><tr><th>바른 말</th><th>틀린 말</th><th>넣어 보면</th></tr></thead><tbody><tr><td class="ok"><span class="mark">○</span>안 먹었어</td><td class="bad"><span class="mark">×</span><s>않 먹었어</s></td><td class="hint">아니 먹었어</td></tr><tr><td class="ok"><span class="mark">○</span>먹지 않았어</td><td class="bad"><span class="mark">×</span><s>먹지 안았어</s></td><td class="hint">아니하였어</td></tr><tr><td class="ok"><span class="mark">○</span>안 돼</td><td class="bad"><span class="mark">×</span><s>않 돼</s></td><td class="hint">아니 되어</td></tr><tr><td class="ok"><span class="mark">○</span>않으면 안 돼</td><td class="bad"><span class="mark">×</span><s>안으면 않 돼</s></td><td class="hint">아니하면+아니 되어</td></tr></tbody></table><div class="note">&#x27;안&#x27; 자리에는 &#x27;아니&#x27;, &#x27;않&#x27; 자리에는 &#x27;아니하-&#x27;를 넣어 보세요. 소리는 같지만 쓰는 자리가 달라요.</div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="준말">준말</button> &#x27;아니&#x27;가 &#x27;안&#x27;으로, &#x27;아니하-&#x27;가 &#x27;않-&#x27;으로 줄어든 것처럼 원래 말의 일부가 줄어든 말</li><li><button class="w" data-w="부정문">부정문</button> 아닌 것, 못하는 것을 나타내는 문장. &#x27;안&#x27;과 &#x27;않&#x27;은 대표적인 부정 표현이다</li></ul></div>
+</section>
+<section class="art" id="math">
+<span class="badge">수학</span>
+<h2>종이를 42번 접으면 달에 닿는다고?</h2>
+<p class="lead">두께 0.1mm인 종이를 한 번 접으면 0.2mm, 두 번 접으면 0.4mm가 돼요. 접을 때마다 두 배가 되니까, n번 접은 두께는 0.1mm에 2를 n번 곱한 값이에요. 이렇게 같은 수를 여러 번 곱하는 것을 <button class="w" data-w="거듭제곱" aria-label="거듭제곱 뜻 보기">거듭제곱<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>이라 하고, 곱한 횟수를 <button class="w" data-w="지수" aria-label="지수 뜻 보기">지수<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>라고 해요. 20번이면 약 105m로 30층 건물만큼, 30번이면 약 107km로 우주 경계 100km를 넘고, 42번이면 약 44만km로 달(약 38만km)보다 멀어져요. 실제 종이는 7~8번이면 더는 접히지 않아요. 그래도 작은 변화도 곱하면 우주만큼 커진다는 게 이 이야기의 재미예요.</p>
+<div class="figure"><div class="figtitle">두께 0.1mm 종이를 접으면 이만큼 두꺼워져요</div><div class="statrow"><div class="statcell"><div class="statbig">10번</div><div class="statsm">약 10cm · 손바닥만 한 종이</div></div><div class="statcell"><div class="statbig">20번</div><div class="statsm">약 105m · 30층 건물 높이</div></div><div class="statcell"><div class="statbig">30번</div><div class="statsm">약 107km · 우주 경계 넘어</div></div><div class="statcell"><div class="statbig">42번</div><div class="statsm">약 44만km · 달보다 멀리</div></div></div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="거듭제곱">거듭제곱</button> 같은 수를 여러 번 곱한 것. 2를 42번 곱한 수를 &#x27;2의 42제곱&#x27;이라 쓴다</li><li><button class="w" data-w="지수">지수</button> 거듭제곱에서 몇 번 곱했는지를 나타내는 작은 수. 2의 42제곱에서 42가 지수</li></ul></div>
+</section>
+<section class="art" id="science">
+<span class="badge">과학</span>
+<h2>오늘 밤 11시, 별똥별이 비처럼 쏟아져요</h2>
+<figure><img src="assets/photo-geminids.jpg" alt="키트피크천문대 하늘을 가로지른 쌍둥이자리 유성우"><figcaption>미국 애리조나 키트피크천문대 하늘을 가로지른 쌍둥이자리 유성우. 사진=KPNO/NOIRLab/NSF/AURA/R. Sparks</figcaption></figure>
+<p class="lead">오늘(14일) 밤 11시쯤 쌍둥이자리 <button class="w" data-w="유성우" aria-label="유성우 뜻 보기">유성우<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>가 <button class="w" data-w="극대" aria-label="극대 뜻 보기">극대<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>를 이뤄요. 유성우는 소행성이나 혜성이 남긴 먼지가 지구 대기와 부딪히며 빛을 내는 현상이에요. 먼지는 혜성이 아닌 소행성 &#x27;3200 파에톤&#x27;이 남긴 거라 더 신기해요. 하늘이 맑으면 시간당 150개까지 볼 수 있고, 초승달이 밤 10시 전에 져서 달빛 방해도 적어요. 별똥별은 모두 쌍둥이자리 카스토르 근처 한 점에서 나오는데, 이 점을 복사점이라고 해요.</p>
+<div class="figure"><div class="figtitle">오늘 밤 유성우 관측 정보</div><table class="infotab"><tbody><tr><th>극대</th><td>12월 14일 밤 11시경</td></tr><tr><th>개수</th><td>시간당 최대 150개(ZHR)</td></tr><tr><th>복사점</th><td>쌍둥이자리 카스토르 근처</td></tr><tr><th>중계</th><td>과천과학관 유튜브 21시~1시</td></tr></tbody></table></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="유성우">유성우</button> 혜성이나 소행성이 남긴 먼지가 지구 대기와 부딪혀 별똥별이 쏟아지듯 보이는 현상</li><li><button class="w" data-w="극대">극대</button> 유성이 한 해 가운데 가장 많이 떨어지는 때</li></ul></div>
+</section>
+<section class="art" id="english">
+<span class="badge">영어</span>
+<h2>&#x27;연필 좀 빌려도 돼?&#x27; 영어로는 이렇게</h2>
+<p class="lead">친구에게 물건을 빌리고 싶을 때는 <button class="w" data-w="Can I borrow ...?" aria-label="Can I borrow ...? 뜻 보기">Can I borrow ...?<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>를 써 보세요. &#x27;캔 아이 보로우&#x27;라고 읽고 &#x27;~을 좀 빌려도 돼?&#x27;라는 뜻이에요. 빌려주는 친구는 <button class="w" data-w="Here you go" aria-label="Here you go 뜻 보기">Here you go<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>라며 물건을 건네고, 빌린 사람은 &#x27;I&#x27;ll give it back&#x27;이라고 해서 &#x27;꼭 돌려줄게&#x27;를 약속해요. 돌려줄 때 &#x27;Thanks for lending it&#x27;이라고 하면 더 고마운 마음이 전해져요. 빌린 물건을 약속대로 돌려주는 것이 우정을 오래 지키는 비결이에요.</p>
+<div class="figure"><div class="figtitle">교실에서 주고받는 대화</div><div class="dlg"><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Can I borrow your pencil?</p><p class="sub"><span class="pr">캔 아이 보로우 유어 펜슬?</span><span class="kr">연필 좀 빌려도 돼?</span></p></div></div><div class="dlgrow b"><span class="who">B</span><div class="bub"><p class="en">Sure. Here you go.</p><p class="sub"><span class="pr">슈어. 히어 유 고.</span><span class="kr">그럼. 여기 있어.</span></p></div></div><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Thanks. I&#x27;ll give it back.</p><p class="sub"><span class="pr">땡스. 아일 기브 잇 백.</span><span class="kr">고마워. 꼭 돌려줄게.</span></p></div></div><div class="dlgrow b"><span class="who">B</span><div class="bub"><p class="en">No problem.</p><p class="sub"><span class="pr">노 프로블럼.</span><span class="kr">별말씀을.</span></p></div></div></div><div class="legend"><span class="dlglegend">A 나 · B 친구</span></div><div class="note"></div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="Can I borrow ...?">Can I borrow ...?</button> &#x27;~을 좀 빌려도 돼?&#x27;라는 뜻. 친구에게 물건을 빌릴 때 쓰는 표현. 소리는 &#x27;캔 아이 보로우&#x27;</li><li><button class="w" data-w="Here you go">Here you go</button> &#x27;여기 있어&#x27;라며 물건을 건넬 때 하는 말. 소리는 &#x27;히어 유 고&#x27;</li></ul></div>
+</section>
+<section class="art" id="culture">
+<span class="badge">문화</span>
+<h2>왕비의 옷장이 서울에 와요, &#x27;마리 앙투아네트 스타일&#x27;</h2>
+<figure><img src="assets/photo-marie.jpg" alt="마리 앙투아네트 초상"><figcaption>마리 앙투아네트 초상(1783). 그림=엘리자베트 비제 르브룅 / 위키미디어 공용</figcaption></figure>
+<p class="lead">프랑스 왕비 마리 앙투아네트의 옷과 보석, 가구를 모은 특별전 &#x27;마리 앙투아네트 스타일&#x27;이 12월 18일 국립중앙박물관에서 문을 열어요. 영국 빅토리아앨버트박물관과 함께 만든 전시로, 왕비의 <button class="w" data-w="유품" aria-label="유품 뜻 보기">유품<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>과 현대 패션·영화 의상까지 190여 점이 와요. 왕비가 고른 옷과 장식은 유행을 이끈 <button class="w" data-w="로코코" aria-label="로코코 뜻 보기">로코코<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button> 양식의 꽃이었지만, 사치의 상징으로 비난받기도 했어요. &#x27;빵이 없으면 케이크를 먹게 하라&#x27;도 그녀가 했다는 기록이 없어요. 전시는 내년 3월 31일까지, 수·토요일은 밤 9시까지 해요. 어린이 입장권은 4,000원이에요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="유품">유품</button> 돌아가신 사람이 남긴 물건. 이 전시에서는 왕비가 쓰던 옷과 장신구를 말한다</li><li><button class="w" data-w="로코코">로코코</button> 18세기 프랑스 궁정에서 유행한, 곡선과 리본·꽃 장식이 많은 화려한 양식</li></ul></div>
+</section>
+<section class="art" id="history">
+<span class="badge">역사</span>
+<h2>115년 전 오늘, 사람이 처음 남극점에 섰어요</h2>
+<figure><img src="assets/photo-amundsen.jpg" alt="남극점에 선 아문센 일행"><figcaption>1911년 남극점에 선 아문센 일행. 사진=올라우 비알란 / 위키미디어 공용</figcaption></figure>
+<p class="lead">1911년 12월 14일, 노르웨이 탐험가 로알 아문센과 네 동료가 사상 처음으로 <button class="w" data-w="남극점" aria-label="남극점 뜻 보기">남극점<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>에 섰어요. 개썰매와 스키를 타고 1911년 10월 19일 기지 프람하임을 떠나 56일 만에 도착했고, 다섯 명 모두 무사히 돌아왔어요. 경쟁 상대였던 영국 스콧 일행보다 5주나 빨랐지요. 아문센은 남극점에 노르웨이 국기와 &#x27;스콧에게 전할 편지&#x27;를 남겼어요. 스콧 일행은 1912년 1월 17일에야 닿았고, 돌아오는 길에 모두 목숨을 잃었어요.</p>
+<div class="figure"><div class="figtitle">남극점에 이르기까지</div><svg class="chart" viewBox="0 0 520 82" role="img" aria-label="남극점에 이르기까지"><line x1="20" y1="46" x2="500" y2="46" stroke="#0F2347" stroke-width="2"/><circle cx="20.0" cy="46" r="5" fill="#0F2347"/><text x="20.0" y="30" fill="#0F2347" font-size="11" font-weight="700" text-anchor="middle">1910.6</text><text x="20.0" y="68" fill="#111111" font-size="10" text-anchor="middle">프람호, 노르웨이 출발</text><circle cx="140.0" cy="46" r="5" fill="#0F2347"/><text x="140.0" y="30" fill="#0F2347" font-size="11" font-weight="700" text-anchor="middle">1911.10.19</text><text x="140.0" y="68" fill="#111111" font-size="10" text-anchor="middle">프람하임 기지 출발</text><circle cx="260.0" cy="46" r="5" fill="#0F2347"/><text x="260.0" y="30" fill="#0F2347" font-size="11" font-weight="700" text-anchor="middle">1911.12.14</text><text x="260.0" y="68" fill="#111111" font-size="10" text-anchor="middle">남극점 첫 도착</text><circle cx="380.0" cy="46" r="5" fill="#0F2347"/><text x="380.0" y="30" fill="#0F2347" font-size="11" font-weight="700" text-anchor="middle">1912.1.17</text><text x="380.0" y="68" fill="#111111" font-size="10" text-anchor="middle">스콧 일행 도착</text><circle cx="500.0" cy="46" r="5" fill="#0F2347"/><text x="500.0" y="30" fill="#0F2347" font-size="11" font-weight="700" text-anchor="middle">1956</text><text x="500.0" y="68" fill="#111111" font-size="10" text-anchor="middle">아문센-스콧 기지</text></svg></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="남극점">남극점</button> 지구의 가장 남쪽 지점. 위도 90도 자리에 있다</li><li><button class="w" data-w="개썰매">개썰매</button> 개들이 끄는 썰매. 아문센 일행은 개썰매와 스키로 56일 만에 남극점에 닿았다</li></ul></div>
+</section>
+<section class="corner" id="corner">
+      <div class="corner-idol"><svg class="idol idol-corner" viewBox="0 0 100 118" width="88" height="104" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-100,0)"><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg></div>
+      <div class="corner-body">
+        <h2 class="corner-title">오늘의 사자성어</h2>
+        <div class="saj"><span class="saj-word">온고지신</span><span class="saj-hanja">溫故知新</span></div>
+        <div class="hzrow"><div class="hz"><span class="hj">溫</span><span class="hun">따뜻할 온</span></div><div class="hz"><span class="hj">故</span><span class="hun">옛 고</span></div><div class="hz"><span class="hj">知</span><span class="hun">알 지</span></div><div class="hz"><span class="hj">新</span><span class="hun">새 신</span></div></div>
+        <p class="saj-mean">옛것을 익히고 그것을 미루어 새것을 안다는 뜻. 지난 일을 돌아보면 새 일이 보인다는 말.</p>
+        <p class="saj-ex">예) 1호에서 배운 &#x27;되/돼&#x27;를 다시 읽고 오늘 &#x27;안/않&#x27;을 익혔으니, 이게 바로 온고지신이야.</p>
+        <hr>
+        <h3 class="sok-title">오늘의 속담</h3>
+        <p class="sok-word">열 번 찍어 안 넘어가는 나무 없다</p>
+        <p class="sok-mean">여러 번 계속하면 아무리 어려운 일도 이루어 낸다는 뜻.</p>
+        <p class="saj-ex">예) 매일 10분씩 단어를 외우면 1년 뒤엔 달라져 있을 거야.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>사진·자료 · 연합뉴스(2026.12.14), 국립과천과학관, 국제유성기구(IMO), 국립중앙박물관·V&amp;A, 위키백과, KPNO/NOIRLab/NSF/AURA(R. Sparks), 위키미디어 공용 · 이 신문은 세콩이를 위해 대공이 만들었어요.</footer>
+  <p class="printnote">휴대폰에서 인쇄하면 A4 두 단 신문 한 장으로 나옵니다. 모르는 낱말은 눌러서 뜻을 확인해 보세요.</p>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="wordpanel" id="panel" role="dialog" aria-modal="true" aria-labelledby="wpWord">
+  <div class="wp-head">
+    <h2 class="wp-word" id="wpWord">단어</h2>
+    <button class="wp-close" id="wpClose" aria-label="닫기">✕</button>
+  </div>
+  <p class="wp-mean" id="wpMean"></p>
+  <a class="wp-link" id="wpLink" href="#" target="_blank" rel="noopener">국어사전에서 더 보기</a>
+  <p class="wp-hint">사전 링크는 새 창에서 열려요. 신문을 닫지 않고 그대로 볼 수 있어요.</p>
+  <div class="wp-nav" id="wpNav"></div>
+</div>
+
+<script>
+const WORDS = {"준말": "'아니'가 '안'으로, '아니하-'가 '않-'으로 줄어든 것처럼 원래 말의 일부가 줄어든 말", "부정문": "아닌 것, 못하는 것을 나타내는 문장. '안'과 '않'은 대표적인 부정 표현이다", "거듭제곱": "같은 수를 여러 번 곱한 것. 2를 42번 곱한 수를 '2의 42제곱'이라 쓴다", "지수": "거듭제곱에서 몇 번 곱했는지를 나타내는 작은 수. 2의 42제곱에서 42가 지수", "유성우": "혜성이나 소행성이 남긴 먼지가 지구 대기와 부딪혀 별똥별이 쏟아지듯 보이는 현상", "극대": "유성이 한 해 가운데 가장 많이 떨어지는 때", "Can I borrow ...?": "'~을 좀 빌려도 돼?'라는 뜻. 친구에게 물건을 빌릴 때 쓰는 표현. 소리는 '캔 아이 보로우'", "Here you go": "'여기 있어'라며 물건을 건넬 때 하는 말. 소리는 '히어 유 고'", "유품": "돌아가신 사람이 남긴 물건. 이 전시에서는 왕비가 쓰던 옷과 장신구를 말한다", "로코코": "18세기 프랑스 궁정에서 유행한, 곡선과 리본·꽃 장식이 많은 화려한 양식", "남극점": "지구의 가장 남쪽 지점. 위도 90도 자리에 있다", "개썰매": "개들이 끄는 썰매. 아문센 일행은 개썰매와 스키로 56일 만에 남극점에 닿았다"};
+const panel = document.getElementById('panel');
+const backdrop = document.getElementById('backdrop');
+const wpWord = document.getElementById('wpWord');
+const wpMean = document.getElementById('wpMean');
+const wpLink = document.getElementById('wpLink');
+const wpNav = document.getElementById('wpNav');
+let lastFocus = null;
+
+function openWord(word, el){
+  lastFocus = el || null;
+  const mean = WORDS[word] || '뜻을 준비하고 있어요.';
+  wpWord.textContent = word;
+  wpMean.textContent = mean;
+  const isEng = /^[\x20-\x7E]+$/.test(word);
+  wpLink.href = (isEng ? 'https://en.dict.naver.com/#/search?query=' : 'https://ko.dict.naver.com/#/search?query=') + encodeURIComponent(word);
+  wpLink.textContent = isEng ? '영어사전에서 더 보기' : '국어사전에서 더 보기';
+  const others = Object.keys(WORDS).filter(w => w !== word).slice(0, 4);
+  wpNav.innerHTML = '';
+  others.forEach(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = w;
+    b.addEventListener('click', () => openWord(w, b));
+    wpNav.appendChild(b);
+  });
+  panel.classList.add('on'); backdrop.classList.add('on');
+  document.getElementById('wpClose').focus({preventScroll:true});
+}
+function closeWord(){
+  panel.classList.remove('on'); backdrop.classList.remove('on');
+  if (lastFocus) lastFocus.focus({preventScroll:true});
+}
+document.querySelectorAll('.w').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openWord(el.dataset.w, el); });
+});
+document.getElementById('wpClose').addEventListener('click', closeWord);
+backdrop.addEventListener('click', closeWord);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); });
+
+// 오늘의 미션 체크 (날짜별 저장)
+const MISSION_KEY = 'mission-2026-12-14';
+const box = document.getElementById('missionBox');
+const mlabel = document.getElementById('mission');
+try{ box.checked = localStorage.getItem(MISSION_KEY) === '1'; }catch(e){}
+function paintMission(){ mlabel.classList.toggle('done', box.checked); }
+paintMission();
+box.addEventListener('change', () => {
+  try{ localStorage.setItem(MISSION_KEY, box.checked ? '1' : '0'); }catch(e){}
+  paintMission();
+});
+</script>
+</body>
+</html>
