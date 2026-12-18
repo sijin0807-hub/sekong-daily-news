@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세콩이 어린이 일간 신문</title>
+<style>
+  :root{
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#1A1A1A;
+    --accent:#163266; --sky:#7FA6D6;
+    --paper:#FBFAF6; --card:#FFFFFF; --line:#D9DEE7;
+    --tint:#EDF1F7; --cream:#F8F3E9;
+    --head:"Black Han Sans","Pretendard",sans-serif;
+    --body:"Pretendard","Hahmlet",-apple-system,sans-serif;
+    --serif:"Hahmlet","Pretendard",serif;
+    --round:"Jua","Pretendard",sans-serif;
+    --hand:"Gaegu","Pretendard",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#C9D8F2; --ink:#EFEFEA; --gray:#C9CDD6; --mid:#AEB6C2;
+      --accent:#9DBEEC; --sky:#8FB4E0;
+      --paper:#14161A; --card:#1B1E24; --line:#2C3340; --tint:#1E2530; --cream:#241F17; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:15px; line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  /* ---------- 제호 ---------- */
+  header.masthead{padding:18px 0 0}
+  .kicker{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);letter-spacing:.02em}
+  h1{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(25px,7.4vw,34px); line-height:1.14; text-align:center;
+    margin:10px 0 8px; letter-spacing:-.005em;
+  }
+  .meta{text-align:center;font-size:12.5px;color:var(--ink);font-family:var(--serif);letter-spacing:.04em}
+  .rule{border:0;border-top:2px solid var(--navy);margin:10px 0 2px}
+  .rule.thin{border-top:.5px solid var(--navy);margin:0 0 12px}
+  /* ---------- 응원 ---------- */
+  .cheer{
+    background:var(--tint); border-radius:14px; padding:12px 14px 12px 8px;
+    display:flex; gap:10px; align-items:center; margin:0 0 20px;
+  }
+  .idol{display:block;width:auto}
+  .idol-cheer{height:86px;width:73px;flex:0 0 auto}
+  .idol-corner{height:104px;width:88px;flex:0 0 auto}
+  .cheer-txt{min-width:0}
+  .cheer-line{font-family:var(--round);color:var(--navy);font-size:16.5px;line-height:1.42;margin:0 0 8px}
+  .mission{display:flex;gap:8px;align-items:flex-start;font-size:13.4px;color:var(--gray);line-height:1.45}
+  .mission input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+  .mission.done span{text-decoration:line-through;opacity:.55}
+  /* ---------- 호수 전환 바 ---------- */
+  .issuebar{display:grid;gap:7px;margin:11px 0 16px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .tab{
+    text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    color:var(--gray);font-family:var(--serif);font-size:12.8px;font-weight:700;line-height:1.2;
+    padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .tab span{font-size:10.2px;font-weight:400;color:var(--mid);letter-spacing:.02em}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab.on span{color:rgba(255,255,255,.8)}
+  @media (prefers-color-scheme: dark){
+    .tab.on{color:#12161C}
+    .tab.on span{color:rgba(18,22,28,.72)}
+  }
+  .pdflink{
+    display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    border:1px solid var(--navy);border-radius:10px;padding:8px 12px;background:var(--tint);
+    color:var(--ink);font-size:12.4px;
+  }
+  .pdflink:active{background:rgba(15,35,71,.16)}
+  .pdflink .tag{
+    font-family:var(--serif);font-size:9.4px;font-weight:700;letter-spacing:.1em;color:var(--navy);
+    border:1px solid var(--navy);border-radius:4px;padding:2px 5px;line-height:1.2;
+  }
+  .pdflink .what{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.4px}
+  .pdflink .dl{margin-left:auto;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+  @media (min-width:620px){
+    .issuebar{grid-template-columns:1fr auto;align-items:center;gap:10px}
+    .tabs{gap:7px}
+    .pdflink{justify-content:flex-start;min-width:210px}
+  }
+  /* ---------- 기사 ---------- */
+  .arts{display:block}
+  .art{margin:0 0 26px;padding:0}
+  .badge{
+    display:inline-block;background:var(--navy);color:#fff;font-family:var(--serif);
+    font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:3px;
+    margin-bottom:8px;
+  }
+  @media (prefers-color-scheme: dark){ .badge{color:#12161C} }
+  .art h2{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(19px,5.2vw,23px); line-height:1.28; margin:0 0 10px; letter-spacing:-.01em;
+  }
+  figure{margin:0 0 10px}
+  figure img{width:100%;height:auto;display:block;border-radius:8px;background:var(--tint)}
+  figcaption{font-size:11.4px;color:var(--mid);margin-top:6px;line-height:1.4}
+  .lead{margin:0 0 12px;font-family:var(--serif);font-size:14.6px;line-height:1.72;word-break:keep-all}
+  /* 사전 단어 */
+  .w{
+    display:inline; background:none; border:0; padding:0 1px; margin:0;
+    font:inherit; color:var(--accent); font-weight:700; cursor:pointer;
+    border-bottom:1.5px dotted var(--accent); border-radius:2px;
+  }
+  .w:active{background:rgba(22,50,102,.14)}
+  .dicticon{width:10px;height:10px;vertical-align:1px;margin-left:1px;opacity:.85}
+  /* 표·그래프 */
+  .figure{background:#FBFAF6;border:1px solid #D9DEE7;border-radius:10px;padding:10px 12px 8px;margin:0 0 12px;
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111; --accent:#163266; color:var(--ink)}
+  .figtitle{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.6px;margin-bottom:8px}
+  .chart{width:100%;height:auto;display:block;overflow:visible}
+  table.magic{border-collapse:collapse;margin:6px auto 2px}
+  table.magic td{width:52px;height:52px;text-align:center;border:1.5px solid var(--navy);
+    font-family:var(--serif);font-size:23px;font-weight:700;color:var(--navy)}
+  table.magic td.alt{background:var(--tint)}
+  table.magic td.msum{border:0;width:auto;padding-left:8px;font-size:15px;color:var(--accent);background:none}
+  .mnote{text-align:center;font-size:12.6px;color:var(--gray);margin:6px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gray)}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .note{font-size:10.8px;color:var(--mid);margin-top:6px;line-height:1.45}
+  /* 비교표 (국어) */
+  .wtab{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:12.2px}
+  .wtab th{font-family:var(--serif);font-size:10.6px;font-weight:700;color:var(--navy);text-align:left;
+    padding:5px 8px;background:rgba(15,35,71,.07);border-bottom:1px solid var(--line)}
+  .wtab td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px;vertical-align:middle}
+  .wtab tbody tr:nth-child(odd) td{background:rgba(15,35,71,.025)}
+  .wtab .mark{display:inline-block;width:16px;font-weight:700}
+  .wtab .ok{color:var(--navy);font-weight:700;font-family:var(--serif);font-size:13px}
+  .wtab .ok .mark{color:var(--navy)}
+  .wtab .bad{color:var(--accent);font-size:12.4px}
+  .wtab .bad .mark{color:var(--accent)}
+  .wtab .bad s{text-decoration-thickness:1.5px}
+  .wtab .hint{color:var(--gray)}
+  .tiles td:first-child{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.4px}
+  .tiles td.mark{text-align:center;font-weight:700;font-family:var(--serif);font-size:14px;color:var(--navy);width:52px}
+  .tiles td.mark.no{color:var(--accent)}
+  /* 숫자 카드 (수학) */
+  .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .statcell{background:rgba(15,35,71,.06);border-radius:8px;padding:8px 9px}
+  .statbig{font-family:var(--head);color:var(--navy);font-size:22px;line-height:1.1}
+  .statsm{font-size:10.6px;color:var(--gray);margin-top:3px;line-height:1.35}
+  /* 정보 표 (과학) */
+  .infotab{width:100%;border-collapse:collapse;font-size:12.2px}
+  .infotab th{width:32%;text-align:left;font-family:var(--serif);font-weight:700;color:var(--accent);
+    font-size:11.4px;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .infotab td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px}
+  .infotab tr:last-child th,.infotab tr:last-child td{border-bottom:0}
+  .cal{max-height:none}
+  /* 대화 상자 (영어) */
+  .dlg{display:flex;flex-direction:column;gap:9px}
+  .dlgrow{display:flex;gap:9px;align-items:flex-start}
+  .dlgrow .who{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .dlgrow.b .who{background:var(--accent)}
+  .dlgrow .bub{min-width:0}
+  .dlgrow .en{font-family:var(--serif);font-weight:700;font-size:14.6px;margin:0;color:var(--ink);line-height:1.35}
+  .dlgrow .sub{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.8px;line-height:1.4}
+  .dlgrow .pr{color:var(--accent);font-weight:600}
+  .dlgrow .kr{color:var(--gray)}
+  .dlglegend{float:right;font-family:var(--body);font-weight:400;color:var(--mid);font-size:11px;letter-spacing:0}
+  @media (prefers-color-scheme: dark){ .dlgrow .who{color:#12161C} }
+  /* 미니 사전 박스 */
+  .dict{background:var(--tint);border-left:3px solid var(--navy);border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 0}
+  .dicthead{font-family:var(--serif);font-size:11.6px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .dict ul{list-style:none;margin:0;padding:0}
+  .dict li{font-size:12.8px;color:var(--gray);line-height:1.5;margin:0 0 4px;padding-left:2px}
+  .dict li .w{color:var(--accent)}
+  /* ---------- 사자성어 ---------- */
+  .corner{
+    background:var(--cream); border-radius:14px; padding:16px 16px 18px; margin:6px 0 22px;
+    overflow:hidden;
+  }
+  .corner-body{min-width:0}
+  .corner-idol{float:right; width:88px; height:104px; margin:0 0 4px 10px}
+  .corner-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .saj{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .saj-word{font-family:var(--head);font-size:30px;color:var(--navy);line-height:1.1}
+  .saj-hanja{font-family:var(--serif);font-size:14px;color:var(--gray);letter-spacing:.08em}
+  .hzrow{display:flex;gap:14px;margin:10px 0 12px}
+  .hz{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:40px}
+  .hj{font-family:var(--serif);font-size:21px;color:var(--navy);line-height:1.15}
+  .hun{font-size:9.6px;color:var(--accent);text-align:center;line-height:1.2}
+  .saj-mean{margin:0 0 4px;font-size:13.6px;font-family:var(--serif);line-height:1.6}
+  .saj-ex{margin:0 0 10px;font-family:var(--hand);font-size:13.6px;color:var(--mid);line-height:1.5}
+  .corner hr{border:0;border-top:1px solid rgba(15,35,71,.25);margin:12px 0 12px}
+  .sok-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .sok-word{font-family:var(--head);font-size:19px;color:var(--navy);margin:0 0 4px;line-height:1.25}
+  .sok-mean{margin:0 0 4px;font-size:13.4px;font-family:var(--serif);line-height:1.6}
+  /* ---------- 푸터 ---------- */
+  footer{border-top:1.5px solid var(--navy);padding-top:10px;font-size:11px;color:var(--mid);line-height:1.6}
+  .printnote{font-size:10.6px;color:var(--mid);margin:6px 0 0;line-height:1.5}
+  /* ---------- 단어 패널 ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(8,14,26,.42);opacity:0;pointer-events:none;
+    transition:opacity .22s ease;z-index:40;
+  }
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .wordpanel{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--card);border-radius:18px 18px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(10,20,40,.18);
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    max-height:76vh;overflow:auto;
+  }
+  .wordpanel.on{transform:translateY(0)}
+  .wp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .wp-word{font-family:var(--head);font-size:24px;color:var(--navy);margin:0}
+  .wp-close{border:0;background:var(--tint);color:var(--navy);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+  .wp-mean{margin:2px 0 14px;font-family:var(--serif);font-size:15px;line-height:1.66}
+  .wp-link{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:10px}
+  @media (prefers-color-scheme: dark){ .wp-link{color:#12161C} }
+  .wp-hint{font-size:11.4px;color:var(--mid);margin-top:10px}
+  .wp-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .wp-nav button{border:1px solid var(--line);background:transparent;color:var(--gray);font:inherit;font-size:12.4px;padding:7px 11px;border-radius:9px;cursor:pointer}
+  /* ---------- 넓은 화면 ---------- */
+  html[data-wide] .wrap{max-width:860px}
+  @media (max-width:360px){
+    .idol-corner{height:78px;width:66px}
+    .corner-idol{width:66px;height:78px;margin:0 0 2px 8px}
+    .idol-cheer{height:72px;width:61px}
+    .saj-word{font-size:25px}
+  }
+  @media (min-width:720px){
+    body{font-size:15.5px}
+    .arts{column-count:2;column-gap:26px}
+    .art{break-inside:avoid;margin-bottom:20px}
+    .art h2{font-size:20px}
+  }
+  /* ---------- 인쇄 ---------- */
+  @media print{
+    @page{ size:A4 portrait; margin:10mm }
+    /* 인쇄는 화면 다크모드와 상관없이 남색 + 검정 2톤으로 고정 */
+    :root{ --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111;
+      --accent:#163266; --sky:#7FA6D6; --paper:#FFFFFF; --card:#FFFFFF; --line:#D9DEE7; }
+    body{background:#fff;color:#111;font-size:6.2pt;line-height:1.32;padding:0}
+    .wrap{max-width:none;padding:0}
+    header.masthead{padding:0}
+    h1{font-size:22pt;color:#0F2347;margin:0 0 3pt}
+    .kicker,.meta{font-size:6.6pt}
+    .rule{border-top:1.8pt solid #0F2347;margin:4pt 0 1.5pt}
+    .rule.thin{border-top:.5pt solid #0F2347;margin:0 0 6pt}
+    .cheer{background:#EDF1F7;border-radius:0;padding:4pt 6pt;margin:0 0 5pt}
+    .idol-cheer{height:34pt;width:29pt}
+    .cheer-line{font-size:8.4pt;margin-bottom:2pt}
+    .mission{font-size:6.8pt}
+    .arts{column-count:2;column-gap:5mm}
+    .art{break-inside:avoid-column;margin:0 0 4pt}
+    .badge{background:#0F2347;color:#fff;font-size:5.6pt;padding:.5pt 3pt;margin-bottom:1.5pt}
+    .art h2{font-size:8.6pt;color:#0F2347;margin:0 0 2pt;line-height:1.18}
+    .lead{font-size:6.2pt;line-height:1.32;margin:0 0 2pt}
+    figure{margin:0 0 3pt}
+    figure img{border-radius:0;max-height:17mm;object-fit:cover;object-position:50% 26%;width:100%}
+    figcaption{font-size:4.8pt;margin-top:.5pt;line-height:1.25}
+    .figure{background:#fff;border:.4pt solid #C3CBD8;border-radius:0;padding:3pt 4pt;margin:0 0 3pt}
+    .figtitle{font-size:5.8pt;margin-bottom:2pt}
+    .chart{max-height:19mm}
+    .legend{gap:6px;margin-top:2pt}
+    .lg{font-size:5.4pt}
+    .note{font-size:5pt;margin-top:2pt}
+    .wtab{font-size:5.4pt}
+    .wtab th{font-size:4.6pt;padding:1pt 2pt}
+    .wtab td{padding:1.4pt 2pt;font-size:5.2pt}
+    .wtab .ok{font-size:5.6pt}
+    .wtab .bad{font-size:5.4pt}
+    .wtab .mark{width:6pt}
+    .statrow{display:flex;gap:2pt}
+    .statcell{flex:1;padding:2pt 3pt;border-radius:0}
+    .statbig{font-size:9.6pt}
+    .statsm{font-size:4.6pt;margin-top:.5pt;line-height:1.3}
+    .infotab{font-size:5.4pt}
+    .infotab th{font-size:5pt;padding:.9pt 2pt}
+    .infotab td{padding:.9pt 2pt;font-size:5.2pt}
+    .dlg{gap:1.6pt}
+    .dlgrow{gap:2.4pt}
+    .dlgrow .who{width:7.2pt;height:7.2pt;font-size:4.4pt;margin-top:.2pt}
+    .dlgrow .en{font-size:6.2pt;line-height:1.25}
+    .dlgrow .sub{font-size:5.1pt;margin-top:.4pt;gap:1pt 4pt;line-height:1.25}
+    .dlglegend{font-size:4.8pt}
+    .cal{max-height:27mm}
+    .dict{background:#F2F4F8;border-left:2pt solid #0F2347;border-radius:0;padding:3pt 4pt}
+    .dicthead{font-size:4.8pt;margin-bottom:.5pt}
+    .dict li{font-size:5pt;margin-bottom:.2pt;line-height:1.3}
+    .w{border-bottom:.5pt dotted #163266;color:#163266}
+    .dicticon{display:none}
+    .corner{background:#F8F3E9;border-radius:0;padding:5pt 6pt;margin:0 0 3pt;break-inside:avoid}
+    .corner-title,.sok-title{font-size:5.6pt;margin:0 0 2pt}
+    .idol-corner{height:38pt;width:32pt}
+    .corner-idol{width:32pt;height:38pt;margin:0 0 1pt 5pt}
+    .saj-word{font-size:11.5pt}
+    .saj-hanja{font-size:8pt}
+    .saj{gap:5pt}
+    .hzrow{gap:8pt;margin:3pt 0 4pt}
+    .hz{min-width:26pt}
+    .hz .hj{font-size:7.5pt}.hz .hun{font-size:4.4pt}
+    .saj-mean,.sok-mean{font-size:5.6pt;margin:0 0 1pt;line-height:1.35}
+    .saj-ex{font-size:5.6pt;margin:0 0 2pt;line-height:1.35}
+    .sok-word{font-size:12pt;margin:0 0 1pt}
+    .corner hr{margin:4pt 0}
+    footer{font-size:6pt;border-top:.8pt solid #0F2347;padding-top:3pt}
+    .printnote{display:none}
+    .wordpanel,.backdrop{display:none !important}
+  }
+  @media (prefers-reduced-motion:reduce){ .wordpanel,.backdrop{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker"><span>어린이를 위한 하루 한 장</span><span>읽어 줘서 고마워!</span></div>
+    <h1>세콩이 어린이 일간 신문</h1>
+    <div class="meta">제5호 · 2026년 12월 17일 목요일 · 초6 에디션</div>
+    <hr class="rule"><hr class="rule thin">
+  </header>
+
+  <nav class="issuebar" aria-label="호수 고르기">
+    <div class="tabs">
+      <a class="tab on" href="./" aria-current="page">제5호<span>12/17</span></a>
+      <a class="tab" href="issue-4.html">제4호<span>12/16</span></a>
+      <a class="tab" href="issue-3.html">제3호<span>12/15</span></a>
+      <a class="tab" href="issue-2.html">제2호<span>12/14</span></a>
+      <a class="tab" href="issue-1.html">제1호<span>12/13</span></a>
+    </div>
+    <a class="pdflink" href="pdfs/2026-12-17-2p.pdf" download="세콩이-어린이일간신문-2026-12-17-2p.pdf">
+      <span class="tag">PDF</span>
+      <span class="what">제5호 · 큰 글씨 2장 판</span>
+      <span class="dl">내려받기 ↓</span>
+    </a>
+  </nav>
+
+  <section class="cheer">
+    <svg class="idol idol-cheer" viewBox="0 0 100 118" width="73" height="86" xmlns="http://www.w3.org/2000/svg"><g><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg>
+    <div class="cheer-txt">
+      <p class="cheer-line">세콩아, 오늘의 12초가 내일의 59초를 만들어.</p>
+      <label class="mission" id="mission">
+        <input type="checkbox" id="missionBox">
+        <span>오늘의 작은 미션 · 가족에게 '왠지'와 '웬일'을 넣어 한 문장씩 말해 보기</span>
+      </label>
+    </div>
+  </section>
+
+  <main class="arts">
+<section class="art" id="hangul">
+<span class="badge">국어</span>
+<h2>&#x27;왠지&#x27;와 &#x27;웬일&#x27;, 왜 자꾸 헷갈릴까?</h2>
+<p class="lead">&#x27;왠지 오늘은 기분이 좋아&#x27;의 <button class="w" data-w="왠지" aria-label="왠지 뜻 보기">왠지<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 &#x27;왜인지&#x27;가 줄어든 말이에요. 그래서 &#x27;왜인지&#x27;를 넣어 말이 되면 &#x27;왠지&#x27;라고 써요. 반대로 &#x27;웬일이야?&#x27;, &#x27;웬 사람이야?&#x27;의 <button class="w" data-w="웬" aria-label="웬 뜻 보기">웬<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>은 &#x27;어찌 된, 어떤&#x27;이라는 뜻이라 &#x27;왠일&#x27;, &#x27;왠 사람&#x27;은 틀려요. &#x27;웬&#x27; 자리에 &#x27;어떤&#x27;을 넣어 자연스러우면 &#x27;웬&#x27;이에요. 그리고 &#x27;몇일&#x27;이 아니라 &#x27;며칠&#x27;이 바른 표기예요. &#x27;몇&#x27;과 &#x27;일&#x27;을 따로 붙인 말이 아니라 하나로 굳었기 때문이에요.</p>
+<div class="figure"><div class="figtitle">&#x27;왜인지&#x27;면 왠, &#x27;어떤&#x27;이면 웬</div><table class="wtab"><thead><tr><th>바른 말</th><th>틀린 말</th><th>바꿔 보면</th></tr></thead><tbody><tr><td class="ok"><span class="mark">○</span>왠지</td><td class="bad"><span class="mark">×</span><s>웬지</s></td><td class="hint">왜인지 (○)</td></tr><tr><td class="ok"><span class="mark">○</span>웬일</td><td class="bad"><span class="mark">×</span><s>왠일</s></td><td class="hint">어떤 일 (○)</td></tr><tr><td class="ok"><span class="mark">○</span>웬 사람</td><td class="bad"><span class="mark">×</span><s>왠 사람</s></td><td class="hint">어떤 사람 (○)</td></tr><tr><td class="ok"><span class="mark">○</span>며칠</td><td class="bad"><span class="mark">×</span><s>몇일</s></td><td class="hint">한 단어로 굳음</td></tr></tbody></table><div class="note">&#x27;웬&#x27;은 &#x27;어떤&#x27;으로, &#x27;왠&#x27;은 &#x27;왜인지&#x27;로 바꿔 보면 바로 갈라져요. &#x27;며칠&#x27;은 &#x27;몇일&#x27;로 쓰지 않아요.</div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="왠지">왠지</button> &#x27;왜인지&#x27;가 줄어든 말. &#x27;왜인지&#x27;를 넣어 말이 되면 &#x27;왠지&#x27;</li><li><button class="w" data-w="웬">웬</button> &#x27;어찌 된, 어떤&#x27;이라는 뜻. &#x27;웬일&#x27;, &#x27;웬 사람&#x27;처럼 쓴다</li></ul></div>
+</section>
+<section class="art" id="math">
+<span class="badge">수학</span>
+<h2>1부터 9까지 넣으면 어느 줄이나 합이 15, 마방진</h2>
+<figure><img src="assets/photo-durer.jpg" alt="알브레히트 뒤러의 판화 멜랑콜리아 I과 오른쪽 위의 4×4 마방진"><figcaption>뒤러 《멜랑콜리아 I》(1514) 오른쪽 위에 4×4 마방진이 숨어 있어요. 그림=위키미디어 공용</figcaption></figure>
+<p class="lead">1부터 9까지를 한 번씩 넣어 가로, 세로, <button class="w" data-w="대각선" aria-label="대각선 뜻 보기">대각선<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button> 세 수의 합을 모두 똑같이 만든 표를 <button class="w" data-w="마방진" aria-label="마방진 뜻 보기">마방진<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>이라고 해요. 1부터 9까지 다 더하면 45이고, 45를 세 줄로 나누면 15라서 한 줄의 합은 15가 되어야 해요. 그래서 가운데 칸에는 5가 들어가요. 2000년 전 중국의 책에 3×3 마방진이 처음 나오고, 1514년 뒤러는 4×4 마방진을 그림 속에 숨겼어요. 4×4는 한 줄의 합이 34예요.</p>
+<div class="figure"><div class="figtitle">3×3 마방진 — 어느 줄을 더해도 15</div><table class="magic"><tbody><tr><td class="alt">8</td><td>1</td><td class="alt">6</td><td class="msum">= 15</td></tr><tr><td>3</td><td class="alt">5</td><td>7</td><td class="msum">= 15</td></tr><tr><td class="alt">4</td><td>9</td><td class="alt">2</td><td class="msum">= 15</td></tr><tr><td class="msum">15</td><td class="msum">15</td><td class="msum">15</td><td class="msum"></td></tr></tbody></table><p class="mnote">가로 3줄 · 세로 3줄 · 대각선 2줄, 모두 15!</p><div class="note">1+2+…+9=45, 45÷3=15. 가운데 5를 중심으로 마주 보는 두 수를 더하면 모두 10이에요.</div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="마방진">마방진</button> 가로·세로·대각선의 수의 합이 모두 같게 만든 수 배열</li><li><button class="w" data-w="대각선">대각선</button> 마주 보는 두 꼭짓점을 잇는 선. 마방진에서는 이것도 합이 같다</li></ul></div>
+</section>
+<section class="art" id="science">
+<span class="badge">과학</span>
+<h2>우리 망원경이 별을 3배 또렷하게 보는 법을 찾았어요</h2>
+<figure><img src="assets/photo-ao.jpg" alt="보현산 1.8m 망원경의 적응광학 적용 전과 후의 별 영상 비교"><figcaption>보현산 1.8m 망원경의 적응광학 적용 전(왼쪽)과 후(가운데). 사진=한국천문연구원</figcaption></figure>
+<p class="lead">밤하늘 별이 반짝이는 것은 별빛이 쉬지 않고 움직이는 지구 대기를 지나오며 일그러지기 때문이에요. 한국천문연구원은 12월 17일, 보현산천문대 1.8m 망원경에 이 일그러짐을 실시간으로 고치는 <button class="w" data-w="적응광학" aria-label="적응광학 뜻 보기">적응광학<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button> 기술을 처음으로 붙였다고 밝혔어요. 표면 모양을 잘게 바꾸는 <button class="w" data-w="변형거울" aria-label="변형거울 뜻 보기">변형거울<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 별빛을 펴 주는 원리예요. 2~3<button class="w" data-w="각초" aria-label="각초 뜻 보기">각초<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 번지던 별이 0.8각초로 또렷해져 3배 선명해졌고, 거창 1m 망원경에서는 3~4각초가 0.3~0.4각초로 줄어 10배 선명해졌어요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="적응광학">적응광학</button> 대기 때문에 일그러진 별빛을 실시간으로 고치는 기술</li><li><button class="w" data-w="변형거울">변형거울</button> 표면 모양을 아주 잘게 바꿀 수 있는 거울. 별빛을 펴 준다</li><li><button class="w" data-w="각초">각초</button> 하늘에서 본 크기를 재는 단위. 1도의 3600분의 1</li></ul></div>
+</section>
+<section class="art" id="culture">
+<span class="badge">문화</span>
+<h2>파리로 간 우리 화가들, 오늘 덕수궁에서 만나요</h2>
+<figure><img src="assets/photo-seokjojeon.jpg" alt="덕수궁 석조전 앞 정원과 분수대"><figcaption>전시가 열리는 국립현대미술관 덕수궁관(석조전). 사진=위키미디어 공용</figcaption></figure>
+<p class="lead">한불 수교 140주년을 맞아 국립현대미술관 덕수궁관에서 오늘(17일) 《파리의 <button class="w" data-w="이방인" aria-label="이방인 뜻 보기">이방인<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>》이 문을 열어요. 1925년 이종우가 한국 미술가로 처음 파리에 간 지 100년이 넘었어요. 1950~1970년대 파리로 건너간 김환기, 이응노, 이성자, 김창열 같은 작가들의 작품을 한자리에 모았어요. 한국 작가 60명과 외국 작가 23명의 작품 170여 점을 2027년 5월 9일까지 보여 주고, 관람료는 2,000원이에요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="이방인">이방인</button> 낯선 곳에 온 사람. 여기서는 파리에 간 우리 작가들</li><li><button class="w" data-w="도불">도불</button> 프랑스로 건너감. &#x27;파리에 간&#x27;이라는 뜻</li></ul></div>
+</section>
+<section class="art" id="history">
+<span class="badge">역사</span>
+<h2>123년 전 오늘, 사람이 처음 하늘을 날았어요</h2>
+<figure><img src="assets/photo-wright.jpg" alt="1903년 12월 17일 라이트 형제의 첫 동력 비행 장면"><figcaption>1903년 12월 17일 오빌 라이트의 첫 비행. 사진=존 T. 대니얼스 / 위키미디어 공용</figcaption></figure>
+<p class="lead">1903년 12월 17일 아침, 미국 키티호크의 모래 언덕에서 라이트 형제가 만든 비행기가 12초 동안 36.5m를 날았어요. 사람을 태운 기계가 자기 힘으로 하늘을 난 첫 <button class="w" data-w="동력비행" aria-label="동력비행 뜻 보기">동력비행<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>이었어요. 자전거 가게를 하던 두 형제는 4년 동안 글라이더를 날려 보며 날개와 조종 장치를 고쳐 왔어요. 그날 번갈아 네 번을 날았고, 마지막에는 윌버가 59초 동안 260m를 날았어요. 지켜본 사람은 다섯 명뿐이었고, 신문들은 처음에 믿지 않았어요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="동력비행">동력비행</button> 엔진 힘으로 하늘을 나는 것. 라이트 형제가 처음 성공했다</li><li><button class="w" data-w="글라이더">글라이더</button> 엔진 없이 바람과 활공으로 나는 비행기</li></ul></div>
+</section>
+<section class="art" id="english">
+<span class="badge">영어</span>
+<h2>&#x27;사진 좀 찍어 주시겠어요?&#x27; 여행에서 쓰는 세 마디</h2>
+<p class="lead">낯선 곳에서 사진을 부탁할 때는 <button class="w" data-w="Could you" aria-label="Could you 뜻 보기">Could you<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 공손하게 말해요. <button class="w" data-w="take a picture of us" aria-label="take a picture of us 뜻 보기">take a picture of us<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>(테이크 어 픽처 오브 어스)는 &#x27;우리 사진을 찍다&#x27;라는 뜻이에요. 찍을 때는 카메라 앞에서 <button class="w" data-w="Say cheese" aria-label="Say cheese 뜻 보기">Say cheese<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>(세이 치즈)라고 외쳐요. &#x27;치즈&#x27;라고 하면 입이 웃는 모양이 되기 때문이지요.</p>
+<div class="figure"><div class="figtitle">사진을 부탁하고 찍는 대화</div><div class="dlg"><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Excuse me, could you take a picture of us?</p><p class="sub"><span class="pr">익스큐즈 미, 쿠쥬 테이크 어 픽처 오브 어스?</span><span class="kr">실례지만, 저희 사진 좀 찍어 주시겠어요?</span></p></div></div><div class="dlgrow b"><span class="who">B</span><div class="bub"><p class="en">Sure. Say cheese!</p><p class="sub"><span class="pr">슈어. 세이 치즈!</span><span class="kr">그럼요. 치즈 하세요!</span></p></div></div><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Thank you! It looks great.</p><p class="sub"><span class="pr">땡큐! 잇 룩스 그레이트</span><span class="kr">고마워요! 잘 나왔네요.</span></p></div></div></div><div class="legend"><span class="dlglegend">A 나 · B 지나가는 사람</span></div><div class="note"></div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="Could you ...?">Could you ...?</button> &#x27;~해 주시겠어요?&#x27;라고 공손하게 부탁하는 말</li><li><button class="w" data-w="take a picture">take a picture</button> &#x27;사진을 찍다&#x27;라는 뜻. 소리는 &#x27;테이크 어 픽처&#x27;</li></ul></div>
+</section>
+<section class="corner" id="corner">
+      <div class="corner-idol"><svg class="idol idol-corner" viewBox="0 0 100 118" width="88" height="104" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-100,0)"><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg></div>
+      <div class="corner-body">
+        <h2 class="corner-title">오늘의 사자성어</h2>
+        <div class="saj"><span class="saj-word">마부작침</span><span class="saj-hanja">磨斧作針</span></div>
+        <div class="hzrow"><div class="hz"><span class="hj">磨</span><span class="hun">갈 마</span></div><div class="hz"><span class="hj">斧</span><span class="hun">도끼 부</span></div><div class="hz"><span class="hj">作</span><span class="hun">지을 작</span></div><div class="hz"><span class="hj">針</span><span class="hun">바늘 침</span></div></div>
+        <p class="saj-mean">도끼를 갈아서 바늘을 만든다는 뜻이에요. 아무리 어려운 일도 꾸준히 노력하면 끝내 이룰 수 있다는 말이지요.</p>
+        <p class="saj-ex">예) 라이트 형제도 하늘을 처음 날았어.</p>
+        <hr>
+        <h3 class="sok-title">오늘의 속담</h3>
+        <p class="sok-word">돌다리도 두들겨 보고 건너라</p>
+        <p class="sok-mean">잘 아는 일이라도 한 번 더 확인하고 조심해서 하라는 뜻.</p>
+        <p class="saj-ex">예) 시험 전날에는 돌다리도 두들겨 보고 건너라더니, 답을 한 번 더 확인했어.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>사진·자료 · 한국천문연구원(2026.12.17), 동아사이언스(2026.12.17), 국립현대미술관(2026.12.14), 한국미술신문(2026.12.17), 연합뉴스(2021.12.17), NASA, 위키백과·위키미디어 공용 · 이 신문은 세콩이를 위해 대공이 만들었어요.</footer>
+  <p class="printnote">휴대폰에서 인쇄하면 A4 두 단 신문 한 장으로 나옵니다. 모르는 낱말은 눌러서 뜻을 확인해 보세요.</p>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="wordpanel" id="panel" role="dialog" aria-modal="true" aria-labelledby="wpWord">
+  <div class="wp-head">
+    <h2 class="wp-word" id="wpWord">단어</h2>
+    <button class="wp-close" id="wpClose" aria-label="닫기">✕</button>
+  </div>
+  <p class="wp-mean" id="wpMean"></p>
+  <a class="wp-link" id="wpLink" href="#" target="_blank" rel="noopener">국어사전에서 더 보기</a>
+  <p class="wp-hint">사전 링크는 새 창에서 열려요. 신문을 닫지 않고 그대로 볼 수 있어요.</p>
+  <div class="wp-nav" id="wpNav"></div>
+</div>
+
+<script>
+const WORDS = {"왠지": "'왜인지'가 줄어든 말. '왜인지'를 넣어 말이 되면 '왠지'", "웬": "'어찌 된, 어떤'이라는 뜻. '웬일', '웬 사람'처럼 쓴다", "마방진": "가로·세로·대각선의 수의 합이 모두 같게 만든 수 배열", "대각선": "마주 보는 두 꼭짓점을 잇는 선. 마방진에서는 이것도 합이 같다", "적응광학": "대기 때문에 일그러진 별빛을 실시간으로 고치는 기술", "변형거울": "표면 모양을 아주 잘게 바꿀 수 있는 거울. 별빛을 펴 준다", "각초": "하늘에서 본 크기를 재는 단위. 1도의 3600분의 1", "이방인": "낯선 곳에 온 사람. 여기서는 파리에 간 우리 작가들", "도불": "프랑스로 건너감. '파리에 간'이라는 뜻", "동력비행": "엔진 힘으로 하늘을 나는 것. 라이트 형제가 처음 성공했다", "글라이더": "엔진 없이 바람과 활공으로 나는 비행기", "Could you ...?": "'~해 주시겠어요?'라고 공손하게 부탁하는 말", "take a picture": "'사진을 찍다'라는 뜻. 소리는 '테이크 어 픽처'"};
+const panel = document.getElementById('panel');
+const backdrop = document.getElementById('backdrop');
+const wpWord = document.getElementById('wpWord');
+const wpMean = document.getElementById('wpMean');
+const wpLink = document.getElementById('wpLink');
+const wpNav = document.getElementById('wpNav');
+let lastFocus = null;
+
+function openWord(word, el){
+  lastFocus = el || null;
+  const mean = WORDS[word] || '뜻을 준비하고 있어요.';
+  wpWord.textContent = word;
+  wpMean.textContent = mean;
+  const isEng = /^[\x20-\x7E]+$/.test(word);
+  wpLink.href = (isEng ? 'https://en.dict.naver.com/#/search?query=' : 'https://ko.dict.naver.com/#/search?query=') + encodeURIComponent(word);
+  wpLink.textContent = isEng ? '영어사전에서 더 보기' : '국어사전에서 더 보기';
+  const others = Object.keys(WORDS).filter(w => w !== word).slice(0, 4);
+  wpNav.innerHTML = '';
+  others.forEach(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = w;
+    b.addEventListener('click', () => openWord(w, b));
+    wpNav.appendChild(b);
+  });
+  panel.classList.add('on'); backdrop.classList.add('on');
+  document.getElementById('wpClose').focus({preventScroll:true});
+}
+function closeWord(){
+  panel.classList.remove('on'); backdrop.classList.remove('on');
+  if (lastFocus) lastFocus.focus({preventScroll:true});
+}
+document.querySelectorAll('.w').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openWord(el.dataset.w, el); });
+});
+document.getElementById('wpClose').addEventListener('click', closeWord);
+backdrop.addEventListener('click', closeWord);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); });
+
+// 오늘의 미션 체크 (날짜별 저장)
+const MISSION_KEY = 'mission-2026-12-17';
+const box = document.getElementById('missionBox');
+const mlabel = document.getElementById('mission');
+try{ box.checked = localStorage.getItem(MISSION_KEY) === '1'; }catch(e){}
+function paintMission(){ mlabel.classList.toggle('done', box.checked); }
+paintMission();
+box.addEventListener('change', () => {
+  try{ localStorage.setItem(MISSION_KEY, box.checked ? '1' : '0'); }catch(e){}
+  paintMission();
+});
+</script>
+</body>
+</html>
