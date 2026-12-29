@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세콩이 어린이 일간 신문</title>
+<style>
+  :root{
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#1A1A1A;
+    --accent:#163266; --sky:#7FA6D6;
+    --paper:#FBFAF6; --card:#FFFFFF; --line:#D9DEE7;
+    --tint:#EDF1F7; --cream:#F8F3E9;
+    --head:"Black Han Sans","Pretendard",sans-serif;
+    --body:"Pretendard","Hahmlet",-apple-system,sans-serif;
+    --serif:"Hahmlet","Pretendard",serif;
+    --round:"Jua","Pretendard",sans-serif;
+    --hand:"Gaegu","Pretendard",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#C9D8F2; --ink:#EFEFEA; --gray:#C9CDD6; --mid:#AEB6C2;
+      --accent:#9DBEEC; --sky:#8FB4E0;
+      --paper:#14161A; --card:#1B1E24; --line:#2C3340; --tint:#1E2530; --cream:#241F17; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:15px; line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  /* ---------- 제호 ---------- */
+  header.masthead{padding:18px 0 0}
+  .kicker{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);letter-spacing:.02em}
+  h1{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(25px,7.4vw,34px); line-height:1.14; text-align:center;
+    margin:10px 0 8px; letter-spacing:-.005em;
+  }
+  .meta{text-align:center;font-size:12.5px;color:var(--ink);font-family:var(--serif);letter-spacing:.04em}
+  .rule{border:0;border-top:2px solid var(--navy);margin:10px 0 2px}
+  .rule.thin{border-top:.5px solid var(--navy);margin:0 0 12px}
+  /* ---------- 응원 ---------- */
+  .cheer{
+    background:var(--tint); border-radius:14px; padding:12px 14px 12px 8px;
+    display:flex; gap:10px; align-items:center; margin:0 0 20px;
+  }
+  .idol{display:block;width:auto}
+  .idol-cheer{height:86px;width:73px;flex:0 0 auto}
+  .idol-corner{height:104px;width:88px;flex:0 0 auto}
+  .cheer-txt{min-width:0}
+  .cheer-line{font-family:var(--round);color:var(--navy);font-size:16.5px;line-height:1.42;margin:0 0 8px}
+  .mission{display:flex;gap:8px;align-items:flex-start;font-size:13.4px;color:var(--gray);line-height:1.45}
+  .mission input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+  .mission.done span{text-decoration:line-through;opacity:.55}
+  /* ---------- 호수 전환 바 ---------- */
+  .issuebar{display:grid;gap:7px;margin:11px 0 16px}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .tab{
+    text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    color:var(--gray);font-family:var(--serif);font-size:10.4px;font-weight:700;line-height:1.2;
+    padding:6px 1px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .tab span{font-size:8.8px;font-weight:400;color:var(--mid);letter-spacing:.02em}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab.on span{color:rgba(255,255,255,.8)}
+  @media (prefers-color-scheme: dark){
+    .tab.on{color:#12161C}
+    .tab.on span{color:rgba(18,22,28,.72)}
+  }
+  .pdflink{
+    display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    border:1px solid var(--navy);border-radius:10px;padding:8px 12px;background:var(--tint);
+    color:var(--ink);font-size:12.4px;
+  }
+  .pdflink:active{background:rgba(15,35,71,.16)}
+  .pdflink .tag{
+    font-family:var(--serif);font-size:9.4px;font-weight:700;letter-spacing:.1em;color:var(--navy);
+    border:1px solid var(--navy);border-radius:4px;padding:2px 5px;line-height:1.2;
+  }
+  .pdflink .what{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.4px}
+  .pdflink .dl{margin-left:auto;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+  @media (min-width:620px){
+    .issuebar{grid-template-columns:1fr auto;align-items:center;gap:10px}
+    .tabs{gap:6px;grid-template-columns:repeat(8,1fr)}
+    .tab{white-space:nowrap}
+    .pdflink{justify-content:flex-start;min-width:248px;gap:7px;padding:8px 10px}
+    .pdflink .what{font-size:11.8px;white-space:nowrap}
+  }
+  /* ---------- 기사 ---------- */
+  .arts{display:block}
+  .art{margin:0 0 26px;padding:0}
+  .badge{
+    display:inline-block;background:var(--navy);color:#fff;font-family:var(--serif);
+    font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:3px;
+    margin-bottom:8px;
+  }
+  @media (prefers-color-scheme: dark){ .badge{color:#12161C} }
+  .art h2{
+    font-family:var(--head); font-weight:400; color:var(--navy);
+    font-size:clamp(19px,5.2vw,23px); line-height:1.28; margin:0 0 10px; letter-spacing:-.01em;
+  }
+  figure{margin:0 0 10px}
+  figure img{width:100%;height:auto;display:block;border-radius:8px;background:var(--tint)}
+  figcaption{font-size:11.4px;color:var(--mid);margin-top:6px;line-height:1.4}
+  .lead{margin:0 0 12px;font-family:var(--serif);font-size:14.6px;line-height:1.72;word-break:keep-all}
+  /* 사전 단어 */
+  .w{
+    display:inline; background:none; border:0; padding:0 1px; margin:0;
+    font:inherit; color:var(--accent); font-weight:700; cursor:pointer;
+    border-bottom:1.5px dotted var(--accent); border-radius:2px;
+  }
+  .w:active{background:rgba(22,50,102,.14)}
+  .dicticon{width:10px;height:10px;vertical-align:1px;margin-left:1px;opacity:.85}
+  /* 표·그래프 */
+  .figure{background:#FBFAF6;border:1px solid #D9DEE7;border-radius:10px;padding:10px 12px 8px;margin:0 0 12px;
+    --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111; --accent:#163266; color:var(--ink)}
+  .figtitle{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.6px;margin-bottom:8px}
+  .chart{width:100%;height:auto;display:block;overflow:visible}
+  table.magic{border-collapse:collapse;margin:6px auto 2px}
+  table.magic td{width:52px;height:52px;text-align:center;border:1.5px solid var(--navy);
+    font-family:var(--serif);font-size:23px;font-weight:700;color:var(--navy)}
+  table.magic td.alt{background:var(--tint)}
+  table.magic td.msum{border:0;width:auto;padding-left:8px;font-size:15px;color:var(--accent);background:none}
+  .mnote{text-align:center;font-size:12.6px;color:var(--gray);margin:6px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gray)}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .note{font-size:10.8px;color:var(--mid);margin-top:6px;line-height:1.45}
+  /* 비교표 (국어) */
+  .wtab{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:12.2px}
+  .wtab th{font-family:var(--serif);font-size:10.6px;font-weight:700;color:var(--navy);text-align:left;
+    padding:5px 8px;background:rgba(15,35,71,.07);border-bottom:1px solid var(--line)}
+  .wtab td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px;vertical-align:middle}
+  .wtab tbody tr:nth-child(odd) td{background:rgba(15,35,71,.025)}
+  .wtab .mark{display:inline-block;width:16px;font-weight:700}
+  .wtab .ok{color:var(--navy);font-weight:700;font-family:var(--serif);font-size:13px}
+  .wtab .ok .mark{color:var(--navy)}
+  .wtab .bad{color:var(--accent);font-size:12.4px}
+  .wtab .bad .mark{color:var(--accent)}
+  .wtab .bad s{text-decoration-thickness:1.5px}
+  .wtab .hint{color:var(--gray)}
+  .tiles td:first-child{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12.4px}
+  .wtab.pair td:first-child{width:70px;white-space:nowrap}
+  .wtab.pair td:nth-child(2){min-width:0}
+  .sunchart td{font-size:12.4px;white-space:nowrap}
+  .sunchart td:first-child{font-family:var(--serif);font-weight:700;color:var(--navy)}
+  .scbar{display:inline-block;width:42px;height:7px;background:rgba(15,35,71,.10);border-radius:2px;vertical-align:middle;margin-left:5px;overflow:hidden}
+  .scbar i{display:block;height:100%;background:var(--navy)}
+  .tiles td.mark{text-align:center;font-weight:700;font-family:var(--serif);font-size:14px;color:var(--navy);width:52px}
+  .tiles td.mark.no{color:var(--accent)}
+  /* GCD 표·상자 (수학) */
+  .gcdtab{width:100%;border-collapse:collapse;margin:0 0 8px}
+  .gcdtab th{width:78px;text-align:left;font-family:var(--serif);font-weight:700;color:var(--navy);font-size:12px;padding:5px 7px;background:rgba(15,35,71,.07);border-bottom:1px solid var(--line)}
+  .gcdtab td{text-align:center;padding:5px 1px;border-bottom:1px solid var(--line);color:var(--ink);font-size:13px}
+  .gcdtab td.cm{color:var(--navy);font-weight:700}
+  .gcdtab tr.res th,.gcdtab tr.res td{background:rgba(15,35,71,.1);color:var(--navy);font-weight:700}
+  .gcdtab tr.res td{text-align:left;padding-left:8px}
+  .gcdsvg{display:block;width:100%;height:auto;margin:2px 0 4px}
+  /* 숫자 카드 (수학) */
+  .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .statcell{background:rgba(15,35,71,.06);border-radius:8px;padding:8px 9px}
+  .statbig{font-family:var(--head);color:var(--navy);font-size:22px;line-height:1.1}
+  .statsm{font-size:10.6px;color:var(--gray);margin-top:3px;line-height:1.35}
+  /* 정보 표 (과학) */
+  .infotab{width:100%;border-collapse:collapse;font-size:12.2px}
+  .infotab th{width:32%;text-align:left;font-family:var(--serif);font-weight:700;color:var(--accent);
+    font-size:11.4px;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .infotab td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--gray);font-size:12px}
+  .infotab tr:last-child th,.infotab tr:last-child td{border-bottom:0}
+  .cal{max-height:none}
+  /* 대화 상자 (영어) */
+  .dlg{display:flex;flex-direction:column;gap:9px}
+  .dlgrow{display:flex;gap:9px;align-items:flex-start}
+  .dlgrow .who{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .dlgrow.b .who{background:var(--accent)}
+  .dlgrow .bub{min-width:0}
+  .dlgrow .en{font-family:var(--serif);font-weight:700;font-size:14.6px;margin:0;color:var(--ink);line-height:1.35}
+  .dlgrow .sub{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.8px;line-height:1.4}
+  .dlgrow .pr{color:var(--accent);font-weight:600}
+  .dlgrow .kr{color:var(--gray)}
+  .dlglegend{float:right;font-family:var(--body);font-weight:400;color:var(--mid);font-size:11px;letter-spacing:0}
+  @media (prefers-color-scheme: dark){ .dlgrow .who{color:#12161C} }
+  /* 미니 사전 박스 */
+  .dict{background:var(--tint);border-left:3px solid var(--navy);border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 0}
+  .dicthead{font-family:var(--serif);font-size:11.6px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .dict ul{list-style:none;margin:0;padding:0}
+  .dict li{font-size:12.8px;color:var(--gray);line-height:1.5;margin:0 0 4px;padding-left:2px}
+  .dict li .w{color:var(--accent)}
+  /* ---------- 사자성어 ---------- */
+  .corner{
+    background:var(--cream); border-radius:14px; padding:16px 16px 18px; margin:6px 0 22px;
+    overflow:hidden;
+  }
+  .corner-body{min-width:0}
+  .corner-idol{float:right; width:88px; height:104px; margin:0 0 4px 10px}
+  .corner-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .saj{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .saj-word{font-family:var(--head);font-size:30px;color:var(--navy);line-height:1.1}
+  .saj-hanja{font-family:var(--serif);font-size:14px;color:var(--gray);letter-spacing:.08em}
+  .hzrow{display:flex;gap:14px;margin:10px 0 12px}
+  .hz{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:40px}
+  .hj{font-family:var(--serif);font-size:21px;color:var(--navy);line-height:1.15}
+  .hun{font-size:9.6px;color:var(--accent);text-align:center;line-height:1.2}
+  .saj-mean{margin:0 0 4px;font-size:13.6px;font-family:var(--serif);line-height:1.6}
+  .saj-ex{margin:0 0 10px;font-family:var(--hand);font-size:13.6px;color:var(--mid);line-height:1.5}
+  .corner hr{border:0;border-top:1px solid rgba(15,35,71,.25);margin:12px 0 12px}
+  .sok-title{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px;letter-spacing:.04em}
+  .sok-word{font-family:var(--head);font-size:19px;color:var(--navy);margin:0 0 4px;line-height:1.25}
+  .sok-mean{margin:0 0 4px;font-size:13.4px;font-family:var(--serif);line-height:1.6}
+  /* ---------- 푸터 ---------- */
+  footer{border-top:1.5px solid var(--navy);padding-top:10px;font-size:11px;color:var(--mid);line-height:1.6}
+  .printnote{font-size:10.6px;color:var(--mid);margin:6px 0 0;line-height:1.5}
+  /* ---------- 단어 패널 ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(8,14,26,.42);opacity:0;pointer-events:none;
+    transition:opacity .22s ease;z-index:40;
+  }
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .wordpanel{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--card);border-radius:18px 18px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(10,20,40,.18);
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    max-height:76vh;overflow:auto;
+  }
+  .wordpanel.on{transform:translateY(0)}
+  .wp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .wp-word{font-family:var(--head);font-size:24px;color:var(--navy);margin:0}
+  .wp-close{border:0;background:var(--tint);color:var(--navy);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+  .wp-mean{margin:2px 0 14px;font-family:var(--serif);font-size:15px;line-height:1.66}
+  .wp-link{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:10px}
+  @media (prefers-color-scheme: dark){ .wp-link{color:#12161C} }
+  .wp-hint{font-size:11.4px;color:var(--mid);margin-top:10px}
+  .wp-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .wp-nav button{border:1px solid var(--line);background:transparent;color:var(--gray);font:inherit;font-size:12.4px;padding:7px 11px;border-radius:9px;cursor:pointer}
+  /* ---------- 넓은 화면 ---------- */
+  html[data-wide] .wrap{max-width:860px}
+  @media (max-width:360px){
+    .idol-corner{height:78px;width:66px}
+    .corner-idol{width:66px;height:78px;margin:0 0 2px 8px}
+    .idol-cheer{height:72px;width:61px}
+    .saj-word{font-size:25px}
+  }
+  @media (min-width:720px){
+    body{font-size:15.5px}
+    .arts{column-count:2;column-gap:26px}
+    .art{break-inside:avoid;margin-bottom:20px}
+    .art h2{font-size:20px}
+  }
+  /* ---------- 인쇄 ---------- */
+  @media print{
+    @page{ size:A4 portrait; margin:10mm }
+    /* 인쇄는 화면 다크모드와 상관없이 남색 + 검정 2톤으로 고정 */
+    :root{ --navy:#0F2347; --ink:#111111; --gray:#111111; --mid:#111111;
+      --accent:#163266; --sky:#7FA6D6; --paper:#FFFFFF; --card:#FFFFFF; --line:#D9DEE7; }
+    body{background:#fff;color:#111;font-size:6.2pt;line-height:1.32;padding:0}
+    .wrap{max-width:none;padding:0}
+    header.masthead{padding:0}
+    h1{font-size:22pt;color:#0F2347;margin:0 0 3pt}
+    .kicker,.meta{font-size:6.6pt}
+    .rule{border-top:1.8pt solid #0F2347;margin:4pt 0 1.5pt}
+    .rule.thin{border-top:.5pt solid #0F2347;margin:0 0 6pt}
+    .cheer{background:#EDF1F7;border-radius:0;padding:4pt 6pt;margin:0 0 5pt}
+    .idol-cheer{height:34pt;width:29pt}
+    .cheer-line{font-size:8.4pt;margin-bottom:2pt}
+    .mission{font-size:6.8pt}
+    .arts{column-count:2;column-gap:5mm}
+    .art{break-inside:avoid-column;margin:0 0 4pt}
+    .badge{background:#0F2347;color:#fff;font-size:5.6pt;padding:.5pt 3pt;margin-bottom:1.5pt}
+    .art h2{font-size:8.6pt;color:#0F2347;margin:0 0 2pt;line-height:1.18}
+    .lead{font-size:6.2pt;line-height:1.32;margin:0 0 2pt}
+    figure{margin:0 0 3pt}
+    figure img{border-radius:0;max-height:17mm;object-fit:cover;object-position:50% 26%;width:100%}
+    figcaption{font-size:4.8pt;margin-top:.5pt;line-height:1.25}
+    .figure{background:#fff;border:.4pt solid #C3CBD8;border-radius:0;padding:3pt 4pt;margin:0 0 3pt}
+    .figtitle{font-size:5.8pt;margin-bottom:2pt}
+    .chart{max-height:19mm}
+    .legend{gap:6px;margin-top:2pt}
+    .lg{font-size:5.4pt}
+    .note{font-size:5pt;margin-top:2pt}
+    .wtab{font-size:5.4pt}
+    .wtab th{font-size:4.6pt;padding:1pt 2pt}
+    .wtab td{padding:1.4pt 2pt;font-size:5.2pt}
+    .wtab .ok{font-size:5.6pt}
+    .wtab .bad{font-size:5.4pt}
+    .wtab .mark{width:6pt}
+    .statrow{display:flex;gap:2pt}
+    .statcell{flex:1;padding:2pt 3pt;border-radius:0}
+    .statbig{font-size:9.6pt}
+    .statsm{font-size:4.6pt;margin-top:.5pt;line-height:1.3}
+    .gcdtab{margin:0 0 2pt}
+    .gcdtab th{width:24pt;font-size:5pt;padding:1pt 2pt}
+    .gcdtab td{font-size:5.2pt;padding:1pt .5pt}
+    .gcdsvg{max-height:24mm}
+    .infotab{font-size:5.4pt}
+    .infotab th{font-size:5pt;padding:.9pt 2pt}
+    .infotab td{padding:.9pt 2pt;font-size:5.2pt}
+    .dlg{gap:1.6pt}
+    .dlgrow{gap:2.4pt}
+    .dlgrow .who{width:7.2pt;height:7.2pt;font-size:4.4pt;margin-top:.2pt}
+    .dlgrow .en{font-size:6.2pt;line-height:1.25}
+    .dlgrow .sub{font-size:5.1pt;margin-top:.4pt;gap:1pt 4pt;line-height:1.25}
+    .dlglegend{font-size:4.8pt}
+    .cal{max-height:27mm}
+    .dict{background:#F2F4F8;border-left:2pt solid #0F2347;border-radius:0;padding:3pt 4pt}
+    .dicthead{font-size:4.8pt;margin-bottom:.5pt}
+    .dict li{font-size:5pt;margin-bottom:.2pt;line-height:1.3}
+    .w{border-bottom:.5pt dotted #163266;color:#163266}
+    .dicticon{display:none}
+    .corner{background:#F8F3E9;border-radius:0;padding:5pt 6pt;margin:0 0 3pt;break-inside:avoid}
+    .corner-title,.sok-title{font-size:5.6pt;margin:0 0 2pt}
+    .idol-corner{height:38pt;width:32pt}
+    .corner-idol{width:32pt;height:38pt;margin:0 0 1pt 5pt}
+    .saj-word{font-size:11.5pt}
+    .saj-hanja{font-size:8pt}
+    .saj{gap:5pt}
+    .hzrow{gap:8pt;margin:3pt 0 4pt}
+    .hz{min-width:26pt}
+    .hz .hj{font-size:7.5pt}.hz .hun{font-size:4.4pt}
+    .saj-mean,.sok-mean{font-size:5.6pt;margin:0 0 1pt;line-height:1.35}
+    .saj-ex{font-size:5.6pt;margin:0 0 2pt;line-height:1.35}
+    .sok-word{font-size:12pt;margin:0 0 1pt}
+    .corner hr{margin:4pt 0}
+    footer{font-size:6pt;border-top:.8pt solid #0F2347;padding-top:3pt}
+    .printnote{display:none}
+    .wordpanel,.backdrop{display:none !important}
+  }
+  @media (prefers-reduced-motion:reduce){ .wordpanel,.backdrop{transition:none} }
+  .txbox{display:flex;flex-direction:column;gap:8px}
+  .txrow{display:flex;align-items:baseline;gap:8px;border:1.5px solid var(--navy);border-radius:10px;padding:8px 12px;background:var(--tint);flex-wrap:wrap}
+  .txf{font-family:var(--round);font-size:22px;color:var(--navy);line-height:1.1}
+  .txf sup{font-size:13px}
+  .txe{font-size:15px;color:var(--ink)}
+  .txt{margin-left:auto;font-weight:700;font-size:19px;color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker"><span>어린이를 위한 하루 한 장</span><span>읽어 줘서 고마워!</span></div>
+    <h1>세콩이 어린이 일간 신문</h1>
+    <div class="meta">제16호 · 2026년 12월 28일 월요일 · 초6 에디션</div>
+    <hr class="rule"><hr class="rule thin">
+  </header>
+
+  <nav class="issuebar" aria-label="호수 고르기">
+    <div class="tabs">
+      <a class="tab on" href="./" aria-current="page">제16호<span>12/28</span></a>
+      <a class="tab" href="issue-15.html">제15호<span>12/27</span></a>
+      <a class="tab" href="issue-14.html">제14호<span>12/26</span></a>
+      <a class="tab" href="issue-13.html">제13호<span>12/25</span></a>
+      <a class="tab" href="issue-12.html">제12호<span>12/24</span></a>
+      <a class="tab" href="issue-11.html">제11호<span>12/23</span></a>
+      <a class="tab" href="issue-10.html">제10호<span>12/22</span></a>
+      <a class="tab" href="issue-9.html">제9호<span>12/21</span></a>
+      <a class="tab" href="issue-8.html">제8호<span>12/20</span></a>
+      <a class="tab" href="issue-7.html">제7호<span>12/19</span></a>
+      <a class="tab" href="issue-6.html">제6호<span>12/18</span></a>
+      <a class="tab" href="issue-5.html">제5호<span>12/17</span></a>
+      <a class="tab" href="issue-4.html">제4호<span>12/16</span></a>
+      <a class="tab" href="issue-3.html">제3호<span>12/15</span></a>
+      <a class="tab" href="issue-2.html">제2호<span>12/14</span></a>
+      <a class="tab" href="issue-1.html">제1호<span>12/13</span></a>
+    </div>
+    <a class="pdflink" href="pdfs/2026-12-28-2p.pdf" download="세콩이-어린이일간신문-2026-12-28-2p.pdf">
+      <span class="tag">PDF</span>
+      <span class="what">제16호 · 큰 글씨 2장 판</span>
+      <span class="dl">내려받기 ↓</span>
+    </a>
+  </nav>
+
+  <section class="cheer">
+    <svg class="idol idol-cheer" viewBox="0 0 100 118" width="73" height="86" xmlns="http://www.w3.org/2000/svg"><g><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg>
+    <div class="cheer-txt">
+      <p class="cheer-line">월요일 저녁, 세콩이! 2026년도 이제 사흘만 남았어. 한 해를 멋지게 마무리해 보자!</p>
+      <label class="mission" id="mission">
+        <input type="checkbox" id="missionBox">
+        <span>오늘의 작은 미션 · 2026년에 가장 고마웠던 일 한 가지 적어 보기</span>
+      </label>
+    </div>
+  </section>
+
+  <main class="arts">
+<section class="art" id="hangul">
+<span class="badge">국어</span>
+<h2>‘낫다’ ‘낳다’ ‘낮다’, 받침으로 구별해요!</h2>
+<p class="lead">‘감기가 나았다’와 ‘알을 낳았다’는 소리가 똑같지만 뜻은 완전히 달라요. <button class="w" data-w="낫다" aria-label="낫다 뜻 보기">낫다<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 ‘병이 고쳐지다’ 또는 ‘더 좋다’라는 뜻이고, <button class="w" data-w="낳다" aria-label="낳다 뜻 보기">낳다<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 ‘아이나 알을 태어나게 하다’라는 뜻이에요. <button class="w" data-w="낮다" aria-label="낮다 뜻 보기">낮다<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 ‘높다’의 반대말이지요. 받침을 잘 보면 ‘ㅅ’은 낫다, ‘ㅎ’은 낳다, ‘ㅈ’은 낮다로 구별할 수 있어요. 헷갈리면 ‘병이 나았다’ ‘알을 낳았다’ ‘키가 낮다’처럼 짧은 문장을 떠올려 보세요.</p>
+<div class="figure"><div class="figtitle">한눈에 비교: ‘낫다’·‘낳다’·‘낮다’</div><table class="wtab pair"><thead><tr><th>말</th><th>뜻</th><th>바른 예문</th></tr></thead><tbody><tr><td class="ok">낫다 (ㅅ)</td><td>병이 고쳐지다 · 더 좋다</td><td class="hint">감기가 다 나았어요.</td></tr><tr><td class="ok">낳다 (ㅎ)</td><td>아이나 알을 태어나게 하다</td><td class="hint">암탉이 알을 낳았어요.</td></tr><tr><td class="ok">낮다 (ㅈ)</td><td>높다의 반대</td><td class="hint">이 의자는 책상보다 낮아요.</td></tr></tbody></table><div class="note">미니 퀴즈) 감기가 (나았다/낳았다) · 닭이 알을 (낫다/낳다) · 기온이 (낮다/낫다) → 정답: 나았다·낳다·낮다</div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="낫다">낫다</button> ‘병이 고쳐지다’ 또는 ‘더 좋다’의 뜻</li><li><button class="w" data-w="낳다">낳다</button> ‘아이나 알을 태어나게 하다’의 뜻</li><li><button class="w" data-w="낮다">낮다</button> ‘높다’의 반대. 위치나 정도가 아래에 있어요</li><li><button class="w" data-w="받침">받침</button> 글자 아래에 붙어 소리를 마무리하는 자음</li></ul></div>
+</section>
+<section class="art" id="math">
+<span class="badge">수학</span>
+<h2>설탕물 100g에 설탕 10g, 농도는 몇 %일까?</h2>
+<p class="lead">물 90g에 설탕 10g을 녹이면 설탕물은 모두 100g이에요. <button class="w" data-w="농도" aria-label="농도 뜻 보기">농도<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 (설탕의 양 ÷ 설탕물 전체의 양) × 100으로 계산하지요. 설탕 10g은 전체 100g의 10%라서 농도는 10%예요. 여기서 <button class="w" data-w="전체" aria-label="전체 뜻 보기">전체<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 물의 양이 아니라 ‘설탕+물’의 양이에요. 물 50g을 더 넣으면 전체는 150g이 되고 농도는 약 6.7%로 낮아져요. <button class="w" data-w="비율" aria-label="비율 뜻 보기">비율<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>은 분모가 커지면 값이 작아진답니다.</p>
+<div class="figure"><div class="figtitle">한눈에 보기: 설탕물의 농도 비교</div><svg class="chart" viewBox="0 0 520 98" role="img" aria-label="한눈에 보기: 설탕물의 농도 비교"><text x="162" y="20.0" fill="#111111" font-size="13" text-anchor="end">A컵 100g</text><rect x="170" y="8.0" width="288.0" height="15" rx="2" fill="#7FA6D6"/><text x="464.0" y="20.0" fill="#111111" font-size="13" font-weight="700">10%</text><text x="162" y="50.0" fill="#111111" font-size="13" text-anchor="end">B컵 200g</text><rect x="170" y="38.0" width="288.0" height="15" rx="2" fill="#7FA6D6"/><text x="464.0" y="50.0" fill="#111111" font-size="13" font-weight="700">10%</text><text x="162" y="80.0" fill="#111111" font-size="13" text-anchor="end">C컵 150g</text><rect x="170" y="68.0" width="193.0" height="15" rx="2" fill="#7FA6D6"/><text x="369.0" y="80.0" fill="#111111" font-size="13" font-weight="700">약 6.7%</text><line x1="170" y1="2" x2="170" y2="92.0" stroke="#0F2347" stroke-width="1.2"/></svg><div class="note">A·B컵은 설탕 10g·20g, C컵은 물 50g을 더했어요. 미니 퀴즈) 설탕 5g을 물 95g에 녹이면? 정답: 5% (전체 100g으로 계산!)</div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="농도">농도</button> 진하기의 정도. (넣은 양 ÷ 전체 양) × 100</li><li><button class="w" data-w="전체">전체</button> 설탕과 물을 모두 합한 양</li><li><button class="w" data-w="녹이다">녹이다</button> 물 같은 액체에 고체를 풀어 섞다</li><li><button class="w" data-w="비율">비율</button> 두 수를 견주어 나타낸 값. %도 비율이에요</li></ul></div>
+</section>
+<section class="art" id="science">
+<span class="badge">과학</span>
+<h2>암모니아만 99.5% 골라낸 ‘분리막’</h2>
+<figure><img src="assets/ammonia-membrane-krict-20261228.jpg" alt="암모니아 분리막을 들고 있는 한국화학연구원 연구팀"><figcaption>암모니아 분리막을 개발한 한국화학연구원 연구팀(현명훈·문수영·공창인). 사진=화학연 제공</figcaption></figure>
+<p class="lead">비료의 원료이자 수소를 담아 나르는 <button class="w" data-w="암모니아" aria-label="암모니아 뜻 보기">암모니아<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>가 있어요. 여러 기체 속에서 암모니아만 99.5%의 높은 <button class="w" data-w="순도" aria-label="순도 뜻 보기">순도<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 골라내는 <button class="w" data-w="분리막" aria-label="분리막 뜻 보기">분리막<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>을 한국화학연구원 연구팀이 개발했어요. 분리막은 두 가지 <button class="w" data-w="고분자" aria-label="고분자 뜻 보기">고분자<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>를 섞어 머리카락처럼 가늘고 속이 빈 실로 엮은 촘촘한 그물망이에요. 이 그물망이 <button class="w" data-w="질소" aria-label="질소 뜻 보기">질소<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>의 통과 속도를 20분의 1로 늦추자, 암모니아와 질소를 반씩 섞은 기체를 한 번 통과시켜도 순도 99.5% 이상이 나왔어요. 이 연구는 12월 28일 발표됐고, 국제 학술지 ‘케미컬 엔지니어링 저널’에 실렸어요.</p>
+<div class="figure"><div class="figtitle">한눈에 보기: 암모니아 분리막 성적표</div><table class="infotab"><tbody><tr><th>새 분리막</th><td>순도 99.5% 이상, 실험 내내 유지</td></tr><tr><th>기존 분리막</th><td>300분 뒤 60% 아래 · 60% 안팎</td></tr><tr><th>질소 통과 속도</th><td>기존의 20분의 1로 느려짐</td></tr><tr><th>선택도 · 내열</th><td>선택도 267(80%↑) · 408도까지 버팀</td></tr></tbody></table></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="암모니아">암모니아</button> 비료의 원료이자 수소를 담아 나르는 기체</li><li><button class="w" data-w="순도">순도</button> 섞인 것 가운데 어떤 물질이 차지하는 깨끗한 정도</li><li><button class="w" data-w="분리막">분리막</button> 섞인 기체나 물질을 골라내는 얇은 막</li><li><button class="w" data-w="고분자">고분자</button> 아주 작은 단위가 길게 이어진 큰 분자</li><li><button class="w" data-w="질소">질소</button> 공기의 약 78%를 차지하는 기체</li><li><button class="w" data-w="그물망">그물망</button> 실을 엮어 만든 그물 모양 구조</li></ul></div>
+</section>
+<section class="art" id="culture">
+<span class="badge">문화</span>
+<h2>조선 백자와 찻사발 34점, 양산에 모였다</h2>
+<figure><img src="assets/yangsan-beopgiri-ceramics-20261228.jpg" alt="2026년 법기리 요지 명품 전시 및 초대작가전 포스터"><figcaption>전시 포스터 속 법기리 요지 찻사발. 사진=경남도 제공(연합뉴스)</figcaption></figure>
+<p class="lead">경남 양산시립박물관에서 오늘(12월 28일) ‘법기리 요지 명품 전시 및 초대작가전’이 막을 올렸어요(내년 1월 6일까지). <button class="w" data-w="법기리 요지" aria-label="법기리 요지 뜻 보기">법기리 요지<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>는 조선 후기 <button class="w" data-w="백자" aria-label="백자 뜻 보기">백자<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>를 굽던 <button class="w" data-w="가마터" aria-label="가마터 뜻 보기">가마터<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 국가사적 제100호예요. 이곳의 <button class="w" data-w="찻사발" aria-label="찻사발 뜻 보기">찻사발<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>은 일본에서도 인정받았어요. 법기리 도자 12점, 한·일 작가 9명의 작품 22점 등 모두 34점이 걸려 있어요. 15대 심수관 등 <button class="w" data-w="사기장" aria-label="사기장 뜻 보기">사기장<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>들의 작품도 함께 만나요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="법기리 요지">법기리 요지</button> 양산에 있는 조선 후기 백자 가마터. 국가사적 제100호</li><li><button class="w" data-w="백자">백자</button> 흰 빛깔의 조선 전통 도자기</li><li><button class="w" data-w="가마터">가마터</button> 도자기를 굽던 가마가 있던 자리</li><li><button class="w" data-w="국가사적">국가사적</button> 역사와 문화를 알려 주는 소중한 유적. 국가가 지정해요</li><li><button class="w" data-w="찻사발">찻사발</button> 차를 마실 때 쓰는 사발 모양의 그릇</li><li><button class="w" data-w="사기장">사기장</button> 도자기를 만드는 장인</li><li><button class="w" data-w="도예">도예</button> 흙으로 그릇이나 조형물을 빚는 예술</li><li><button class="w" data-w="초대작가전">초대작가전</button> 작가를 초대해 여는 전시회</li></ul></div>
+</section>
+<section class="art" id="history">
+<span class="badge">역사</span>
+<h2>1895년 오늘, 파리에서 영화가 시작됐다</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px"><figure style="margin:0;min-width:0"><img src="assets/lumiere-brothers-20261228.jpg" alt="뤼미에르 형제의 초상 사진"><figcaption>뤼미에르 형제(위키미디어 공용)</figcaption></figure><figure style="margin:0;min-width:0"><img src="assets/cinematographe-20261228.jpg" alt="뤼미에르 형제가 만든 시네마토그라프 기계"><figcaption>시네마토그라프(CC BY-SA 4.0)</figcaption></figure></div>
+<p class="lead">131년 전 오늘, 프랑스 <button class="w" data-w="뤼미에르 형제" aria-label="뤼미에르 형제 뜻 보기">뤼미에르 형제<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>가 파리의 ‘그랑 카페’ 지하에서 <button class="w" data-w="시네마토그라프" aria-label="시네마토그라프 뜻 보기">시네마토그라프<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>로 처음 돈을 받고 영화를 보여 줬어요. 관객은 1프랑을 내고 20분 동안 영화 10편을 봤어요. 첫 영화는 〈공장에서 나오는 노동자들〉, 첫날 수입은 33프랑이었어요. 35mm <button class="w" data-w="필름" aria-label="필름 뜻 보기">필름<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>과 4 대 3 <button class="w" data-w="화면 비율" aria-label="화면 비율 뜻 보기">화면 비율<svg class="dicticon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2.5h4.2c.7 0 1.3.6 1.3 1.3v6H3.3c-.7 0-1.3-.6-1.3-1.3zM10 2.5H5.8c-.7 0-1.3.6-1.3 1.3v6h4.2c.7 0 1.3-.6 1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>은 오늘날 영화의 표준이 됐지요.</p>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="뤼미에르 형제">뤼미에르 형제</button> 프랑스를 대표하는 영화 발명가 형제</li><li><button class="w" data-w="시네마토그라프">시네마토그라프</button> 뤼미에르 형제가 만든, 찍고 비추는 기계</li><li><button class="w" data-w="필름">필름</button> 빛에 반응하는 얇은 띠. 옛날 영화를 찍던 재료</li><li><button class="w" data-w="화면 비율">화면 비율</button> 화면의 가로와 세로 길이의 비</li></ul></div>
+</section>
+<section class="art" id="english">
+<span class="badge">영어</span>
+<h2>새해 카운트다운, 영어로 함께 세어 볼까?</h2>
+<p class="lead">12월 31일 밤, 자정이 가까워지면 다 같이 숫자를 세며 새해를 맞아요.</p>
+<div class="figure"><div class="figtitle">자정을 기다리며 나누는 영어 세 마디</div><div class="dlg"><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Are you ready for the countdown?</p><p class="sub"><span class="pr">아 유 레디 포 더 카운트다운?</span><span class="kr">준비됐어?</span></p></div></div><div class="dlgrow b"><span class="who">B</span><div class="bub"><p class="en">Almost! It&#x27;s almost midnight.</p><p class="sub"><span class="pr">올모스트! 잇츠 올모스트 미드나잇.</span><span class="kr">곧 자정이야!</span></p></div></div><div class="dlgrow a"><span class="who">A</span><div class="bub"><p class="en">Three, two, one! Happy New Year!</p><p class="sub"><span class="pr">쓰리, 투, 원! 해피 뉴 이어!</span><span class="kr">새해 복 많이 받아!</span></p></div></div></div><div class="legend"><span class="dlglegend">A 나 · B 친구</span></div><div class="note"></div></div>
+<div class="dict"><div class="dicthead">미니 사전 · 단어를 누르면 뜻이 열려요</div><ul><li><button class="w" data-w="countdown">countdown</button> 거꾸로 세며 기다리는 것. 카운트다운</li><li><button class="w" data-w="ready">ready</button> 준비가 된</li><li><button class="w" data-w="almost">almost</button> 거의, 막 ~하려는</li><li><button class="w" data-w="midnight">midnight</button> 한밤중 12시, 자정</li><li><button class="w" data-w="New Year">New Year</button> 새해</li></ul></div>
+</section>
+<section class="corner" id="corner">
+      <div class="corner-idol"><svg class="idol idol-corner" viewBox="0 0 100 118" width="88" height="104" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-100,0)"><ellipse cx="24.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><ellipse cx="76.00" cy="45.00" rx="8.00" ry="15.00" fill="#0F2347" /><line x1="42.00" y1="109.00" x2="43.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><line x1="58.00" y1="109.00" x2="57.00" y2="95.00" stroke="#0F2347" stroke-width="3.60" stroke-linecap="round"/><ellipse cx="42.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><ellipse cx="59.50" cy="110.75" rx="6.50" ry="2.75" fill="#111111" /><path d="M 41.00 94.00 L 59.00 94.00 L 67.00 65.00 L 33.00 65.00 Z" fill="#1E4585"/><path d="M 41.00 94.00 L 50.00 94.00 L 50.00 65.00 L 33.00 65.00 Z" fill="#142F5C"/><path d="M 41.00 94.00 L 50.00 88.00 L 59.00 94.00 Z" fill="#FFFFFF"/><path d="M 50.00 76.60 C 50.54 79.32 50.68 79.46 53.40 80.00 C 50.68 80.54 50.54 80.68 50.00 83.40 C 49.46 80.68 49.32 80.54 46.60 80.00 C 49.32 79.46 49.46 79.32 50.00 76.60 Z" fill="#FFFFFF"/><rect x="45" y="61.00" width="10" height="6" fill="#FBE2D0"/><line x1="37.00" y1="69.00" x2="27.00" y2="85.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><line x1="63.00" y1="69.00" x2="77.00" y2="77.00" stroke="#FBE2D0" stroke-width="3.30" stroke-linecap="round"/><ellipse cx="50.00" cy="42.00" rx="20.00" ry="20.00" fill="#FBE2D0" /><ellipse cx="50.00" cy="41.00" rx="23.00" ry="22.00" fill="#0F2347" /><ellipse cx="50.00" cy="43.50" rx="19.00" ry="18.50" fill="#FBE2D0" /><path d="M 29.00 42.00 L 33.00 26.00 L 50.00 20.00 L 68.00 25.00 L 72.00 41.00 L 64.00 32.00 L 50.00 28.00 L 36.00 32.00 Z" fill="#0F2347"/><path d="M 28.00 60.00 L 29.00 36.00 L 37.00 30.00 L 33.00 52.00 Z" fill="#0F2347"/><path d="M 72.00 60.00 L 71.00 36.00 L 63.00 30.00 L 67.00 52.00 Z" fill="#0F2347"/><path d="M 39.00 46.00 C 41.00 42.20 45.00 42.20 47.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 55.00 46.00 C 57.00 42.20 61.00 42.20 63.00 46.00" stroke="#111111" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="38.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><ellipse cx="61.75" cy="51.70" rx="3.75" ry="2.30" fill="#C3D4EA" /><path d="M 48 52.00 C 50 55.20 53 55.20 54.5 52.00" stroke="#111111" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 69.00 24.80 C 69.83 28.96 70.04 29.17 74.20 30.00 C 70.04 30.83 69.83 31.04 69.00 35.20 C 68.17 31.04 67.96 30.83 63.80 30.00 C 67.96 29.17 68.17 28.96 69.00 24.80 Z" fill="#163266"/><path d="M 31.00 24.00 C 31.48 26.40 31.60 26.52 34.00 27.00 C 31.60 27.48 31.48 27.60 31.00 30.00 C 30.52 27.60 30.40 27.48 28.00 27.00 C 30.40 26.52 30.52 26.40 31.00 24.00 Z" fill="#163266"/><line x1="78.00" y1="77.00" x2="81.00" y2="63.00" stroke="#5A6472" stroke-width="3.20" stroke-linecap="round"/><ellipse cx="81.55" cy="60.25" rx="4.75" ry="4.75" fill="#3B4250" /><line x1="77.5" y1="61.20" x2="85.6" y2="61.20" stroke="#C9CED6" stroke-width="0.5"/><line x1="77.5" y1="58.73" x2="85.6" y2="58.73" stroke="#C9CED6" stroke-width="0.5"/><line x1="27.00" y1="85.00" x2="21.00" y2="97.00" stroke="#8E97A3" stroke-width="2.60" stroke-linecap="round"/><ellipse cx="19.50" cy="95.50" rx="7.50" ry="7.50" fill="#7FA6D6" /><ellipse cx="19.5" cy="95.50" rx="7.5" ry="7.5" fill="none" stroke="#0F2347" stroke-width="0.7"/><path d="M 19.50 91.90 C 20.08 94.78 20.22 94.92 23.10 95.50 C 20.22 96.08 20.08 96.22 19.50 99.10 C 18.92 96.22 18.78 96.08 15.90 95.50 C 18.78 94.92 18.92 94.78 19.50 91.90 Z" fill="#FFFFFF"/><g><ellipse cx="8.45" cy="21.45" rx="3.45" ry="2.55" fill="#0F2347" transform="rotate(-18 8.45 21.45)"/><path d="M 11.30 22.20 v 15.00" stroke="#0F2347" stroke-width="1.35" fill="none"/><path d="M 11.30 6.00 C 16.40 9.00 18.20 11.70 16.40 15.30" stroke="#0F2347" stroke-width="1.35" fill="none"/></g><g><ellipse cx="88.42" cy="58.22" rx="2.42" ry="1.78" fill="#163266" transform="rotate(-18 88.42 58.22)"/><path d="M 90.41 58.74 v 10.50" stroke="#163266" stroke-width="0.95" fill="none"/><path d="M 90.41 47.40 C 93.98 49.50 95.24 51.39 93.98 53.91" stroke="#163266" stroke-width="0.95" fill="none"/></g></g></svg></div>
+      <div class="corner-body">
+        <h2 class="corner-title">오늘의 사자성어</h2>
+        <div class="saj"><span class="saj-word">이심전심</span><span class="saj-hanja">以心傳心</span></div>
+        <div class="hzrow"><div class="hz"><span class="hj">以</span><span class="hun">써 이</span></div><div class="hz"><span class="hj">心</span><span class="hun">마음 심</span></div><div class="hz"><span class="hj">傳</span><span class="hun">전할 전</span></div><div class="hz"><span class="hj">心</span><span class="hun">마음 심</span></div></div>
+        <p class="saj-mean">말하지 않아도 마음과 마음이 서로 통한다는 뜻</p>
+        <p class="saj-ex">예) 오랜 친구와는 눈빛만 봐도 이심전심으로 통했어!</p>
+        <hr>
+        <h3 class="sok-title">오늘의 속담</h3>
+        <p class="sok-word">발 없는 말이 천 리 간다</p>
+        <p class="sok-mean">말은 입 밖으로 나오면 순식간에 멀리 퍼진다는 뜻</p>
+        <p class="saj-ex">예) 말은 조심해서 해야 해. 발 없는 말이 천 리 간다고 했잖아!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>사진·자료 · 동아사이언스(2026.12.28, 한국화학연구원 암모니아 분리막)·연합뉴스(2026.12.28, 양산시립박물관 법기리 요지 전시)·위키미디어 공용(뤼미에르 형제, 퍼블릭 도메인; 시네마토그라프, Victorgrigas CC BY-SA 4.0)·이 신문은 세콩이를 위해 대공이 만들었어요.</footer>
+  <p class="printnote">휴대폰에서 인쇄하면 A4 두 단 신문 한 장으로 나옵니다. 모르는 낱말은 눌러서 뜻을 확인해 보세요.</p>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="wordpanel" id="panel" role="dialog" aria-modal="true" aria-labelledby="wpWord">
+  <div class="wp-head">
+    <h2 class="wp-word" id="wpWord">단어</h2>
+    <button class="wp-close" id="wpClose" aria-label="닫기">✕</button>
+  </div>
+  <p class="wp-mean" id="wpMean"></p>
+  <a class="wp-link" id="wpLink" href="#" target="_blank" rel="noopener">국어사전에서 더 보기</a>
+  <p class="wp-hint">사전 링크는 새 창에서 열려요. 신문을 닫지 않고 그대로 볼 수 있어요.</p>
+  <div class="wp-nav" id="wpNav"></div>
+</div>
+
+<script>
+const WORDS = {"낫다": "‘병이 고쳐지다’ 또는 ‘더 좋다’의 뜻", "낳다": "‘아이나 알을 태어나게 하다’의 뜻", "낮다": "‘높다’의 반대. 위치나 정도가 아래에 있어요", "받침": "글자 아래에 붙어 소리를 마무리하는 자음", "농도": "진하기의 정도. (넣은 양 ÷ 전체 양) × 100", "전체": "설탕과 물을 모두 합한 양", "녹이다": "물 같은 액체에 고체를 풀어 섞다", "비율": "두 수를 견주어 나타낸 값. %도 비율이에요", "암모니아": "비료의 원료이자 수소를 담아 나르는 기체", "순도": "섞인 것 가운데 어떤 물질이 차지하는 깨끗한 정도", "분리막": "섞인 기체나 물질을 골라내는 얇은 막", "고분자": "아주 작은 단위가 길게 이어진 큰 분자", "질소": "공기의 약 78%를 차지하는 기체", "그물망": "실을 엮어 만든 그물 모양 구조", "법기리 요지": "양산에 있는 조선 후기 백자 가마터. 국가사적 제100호", "백자": "흰 빛깔의 조선 전통 도자기", "가마터": "도자기를 굽던 가마가 있던 자리", "국가사적": "역사와 문화를 알려 주는 소중한 유적. 국가가 지정해요", "찻사발": "차를 마실 때 쓰는 사발 모양의 그릇", "사기장": "도자기를 만드는 장인", "도예": "흙으로 그릇이나 조형물을 빚는 예술", "초대작가전": "작가를 초대해 여는 전시회", "뤼미에르 형제": "프랑스를 대표하는 영화 발명가 형제", "시네마토그라프": "뤼미에르 형제가 만든, 찍고 비추는 기계", "필름": "빛에 반응하는 얇은 띠. 옛날 영화를 찍던 재료", "화면 비율": "화면의 가로와 세로 길이의 비", "countdown": "거꾸로 세며 기다리는 것. 카운트다운", "ready": "준비가 된", "almost": "거의, 막 ~하려는", "midnight": "한밤중 12시, 자정", "New Year": "새해"};
+const panel = document.getElementById('panel');
+const backdrop = document.getElementById('backdrop');
+const wpWord = document.getElementById('wpWord');
+const wpMean = document.getElementById('wpMean');
+const wpLink = document.getElementById('wpLink');
+const wpNav = document.getElementById('wpNav');
+let lastFocus = null;
+
+function openWord(word, el){
+  lastFocus = el || null;
+  const mean = WORDS[word] || '뜻을 준비하고 있어요.';
+  wpWord.textContent = word;
+  wpMean.textContent = mean;
+  const isEng = /^[\x20-\x7E]+$/.test(word);
+  wpLink.href = (isEng ? 'https://en.dict.naver.com/#/search?query=' : 'https://ko.dict.naver.com/#/search?query=') + encodeURIComponent(word);
+  wpLink.textContent = isEng ? '영어사전에서 더 보기' : '국어사전에서 더 보기';
+  const others = Object.keys(WORDS).filter(w => w !== word).slice(0, 4);
+  wpNav.innerHTML = '';
+  others.forEach(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = w;
+    b.addEventListener('click', () => openWord(w, b));
+    wpNav.appendChild(b);
+  });
+  panel.classList.add('on'); backdrop.classList.add('on');
+  document.getElementById('wpClose').focus({preventScroll:true});
+}
+function closeWord(){
+  panel.classList.remove('on'); backdrop.classList.remove('on');
+  if (lastFocus) lastFocus.focus({preventScroll:true});
+}
+document.querySelectorAll('.w').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openWord(el.dataset.w, el); });
+});
+document.getElementById('wpClose').addEventListener('click', closeWord);
+backdrop.addEventListener('click', closeWord);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); });
+
+// 오늘의 미션 체크 (날짜별 저장)
+const MISSION_KEY = 'mission-2026-12-28';
+const box = document.getElementById('missionBox');
+const mlabel = document.getElementById('mission');
+try{ box.checked = localStorage.getItem(MISSION_KEY) === '1'; }catch(e){}
+function paintMission(){ mlabel.classList.toggle('done', box.checked); }
+paintMission();
+box.addEventListener('change', () => {
+  try{ localStorage.setItem(MISSION_KEY, box.checked ? '1' : '0'); }catch(e){}
+  paintMission();
+});
+</script>
+</body>
+</html>
